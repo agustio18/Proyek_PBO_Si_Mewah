@@ -63,6 +63,7 @@ namespace SiMewah.Views.Produksi.Penetasan
                 new BurungRepository(),
                 new KandangRepository()
             );
+
             btnSimpan.Click += btnSimpan_Click;
             btnBatal.Click += btnBatal_Click;
 
@@ -90,6 +91,16 @@ namespace SiMewah.Views.Produksi.Penetasan
                 new TelurRepository()
             );
 
+            // Perbaikan: inisialisasi controller yang sebelumnya belum ada.
+            _perkawinanController = new PerkawinanController(
+                new PerkawinanRepository()
+            );
+
+            _burungController = new BurungController(
+                new BurungRepository(),
+                new KandangRepository()
+            );
+
             btnSimpan.Click += btnSimpan_Click;
             btnBatal.Click += btnBatal_Click;
 
@@ -107,7 +118,6 @@ namespace SiMewah.Views.Produksi.Penetasan
             lblJudul.Text = "Ubah Data Penetasan";
             Text = "Ubah Data Penetasan";
         }
-
 
         private class PilihanTelur
         {
@@ -179,7 +189,6 @@ namespace SiMewah.Views.Produksi.Penetasan
             TampilkanJumlahTelur();
         }
 
-
         // Menampilkan jumlah telur berdasarkan pilihan
         private void cmbTelur_SelectedIndexChanged(
             object? sender,
@@ -188,6 +197,7 @@ namespace SiMewah.Views.Produksi.Penetasan
         {
             TampilkanJumlahTelur();
         }
+
         private void TampilkanJumlahTelur()
         {
             if (cmbTelur.SelectedItem is not PilihanTelur pilihan)
