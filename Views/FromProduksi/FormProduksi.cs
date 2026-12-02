@@ -10,8 +10,6 @@ namespace SiMewah.Views.FormProduksi
 {
     public partial class FormProduksi : UserControl
     {
-        public event EventHandler? KembaliDiminta;
-
         public FormProduksi()
         {
             InitializeComponent();
@@ -20,7 +18,6 @@ namespace SiMewah.Views.FormProduksi
             btn_perkawinan.Click += btn_perkawinan_Click;
             btn_telur.Click += btn_telur_Click;
             btn_penetasan.Click += btn_penetasan_Click;
-            btn_keluar.Click += btn_keluar_Click;
 
             TandaiMenuAktif(null);
         }
@@ -41,11 +38,6 @@ namespace SiMewah.Views.FormProduksi
         {
             TandaiMenuAktif(btn_penetasan);
             TampilkanKonten(new UcPenetasan());
-        }
-
-        private void btn_keluar_Click(object? sender, EventArgs e)
-        {
-            KembaliDiminta?.Invoke(this, EventArgs.Empty);
         }
 
         private void TampilkanKonten(UserControl kontrol)

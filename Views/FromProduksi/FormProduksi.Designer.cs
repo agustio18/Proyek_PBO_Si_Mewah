@@ -22,7 +22,6 @@ namespace SiMewah.Views.FormProduksi
             pnl_header = new Panel();
             lbl_judul = new Label();
             pnl_sidebar = new Panel();
-            btn_keluar = new Button();
             btn_penetasan = new Button();
             btn_telur = new Button();
             btn_perkawinan = new Button();
@@ -58,7 +57,6 @@ namespace SiMewah.Views.FormProduksi
             // pnl_sidebar
             // 
             pnl_sidebar.BackColor = Color.FromArgb(247, 245, 237);
-            pnl_sidebar.Controls.Add(btn_keluar);
             pnl_sidebar.Controls.Add(btn_penetasan);
             pnl_sidebar.Controls.Add(btn_telur);
             pnl_sidebar.Controls.Add(btn_perkawinan);
@@ -68,33 +66,17 @@ namespace SiMewah.Views.FormProduksi
             pnl_sidebar.Size = new Size(220, 574);
             pnl_sidebar.TabIndex = 1;
             // 
-            // btn_keluar
-            // 
-            btn_keluar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btn_keluar.BackColor = Color.White;
-            btn_keluar.Cursor = Cursors.Hand;
-            btn_keluar.FlatAppearance.BorderColor = Color.FromArgb(227, 231, 225);
-            btn_keluar.FlatStyle = FlatStyle.Flat;
-            btn_keluar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btn_keluar.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_keluar.Location = new Point(24, 512);
-            btn_keluar.Name = "btn_keluar";
-            btn_keluar.Size = new Size(172, 38);
-            btn_keluar.TabIndex = 3;
-            btn_keluar.Text = "Kembali ke Dashboard";
-            btn_keluar.UseVisualStyleBackColor = false;
-            // 
             // btn_penetasan
             // 
             btn_penetasan.BackColor = Color.White;
             btn_penetasan.Cursor = Cursors.Hand;
             btn_penetasan.FlatAppearance.BorderColor = Color.FromArgb(227, 231, 225);
             btn_penetasan.FlatStyle = FlatStyle.Flat;
-            btn_penetasan.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btn_penetasan.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btn_penetasan.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_penetasan.Location = new Point(24, 132);
+            btn_penetasan.Location = new Point(18, 166);
             btn_penetasan.Name = "btn_penetasan";
-            btn_penetasan.Size = new Size(172, 38);
+            btn_penetasan.Size = new Size(184, 60);
             btn_penetasan.TabIndex = 2;
             btn_penetasan.Text = "Data Penetasan";
             btn_penetasan.UseVisualStyleBackColor = false;
@@ -105,11 +87,11 @@ namespace SiMewah.Views.FormProduksi
             btn_telur.Cursor = Cursors.Hand;
             btn_telur.FlatAppearance.BorderColor = Color.FromArgb(227, 231, 225);
             btn_telur.FlatStyle = FlatStyle.Flat;
-            btn_telur.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btn_telur.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btn_telur.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_telur.Location = new Point(24, 80);
+            btn_telur.Location = new Point(18, 96);
             btn_telur.Name = "btn_telur";
-            btn_telur.Size = new Size(172, 38);
+            btn_telur.Size = new Size(184, 60);
             btn_telur.TabIndex = 1;
             btn_telur.Text = "Data Telur";
             btn_telur.UseVisualStyleBackColor = false;
@@ -120,11 +102,11 @@ namespace SiMewah.Views.FormProduksi
             btn_perkawinan.Cursor = Cursors.Hand;
             btn_perkawinan.FlatAppearance.BorderColor = Color.FromArgb(227, 231, 225);
             btn_perkawinan.FlatStyle = FlatStyle.Flat;
-            btn_perkawinan.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btn_perkawinan.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btn_perkawinan.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_perkawinan.Location = new Point(24, 28);
+            btn_perkawinan.Location = new Point(18, 26);
             btn_perkawinan.Name = "btn_perkawinan";
-            btn_perkawinan.Size = new Size(172, 38);
+            btn_perkawinan.Size = new Size(184, 60);
             btn_perkawinan.TabIndex = 0;
             btn_perkawinan.Text = "Data Perkawinan";
             btn_perkawinan.UseVisualStyleBackColor = false;
@@ -177,7 +159,6 @@ namespace SiMewah.Views.FormProduksi
         private Button btn_perkawinan;
         private Button btn_telur;
         private Button btn_penetasan;
-        private Button btn_keluar;
         private Panel pnl_konten;
         private Label lbl_konten;
     }

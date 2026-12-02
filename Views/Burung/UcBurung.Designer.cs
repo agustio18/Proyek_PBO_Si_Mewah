@@ -58,22 +58,25 @@ namespace SiMewah.Views.Burung
             // txtPencarian
             // 
             txtPencarian.BackColor = Color.White;
+            txtPencarian.BorderStyle = BorderStyle.FixedSingle;
             txtPencarian.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtPencarian.ForeColor = Color.FromArgb(48, 56, 50);
             txtPencarian.Location = new Point(35, 125);
             txtPencarian.Margin = new Padding(4, 5, 4, 5);
             txtPencarian.Name = "txtPencarian";
-            txtPencarian.Size = new Size(300, 25);
+            txtPencarian.PlaceholderText = "Cari kode, jenis kelamin, status, atau kandang";
+            txtPencarian.Size = new Size(300, 30);
             txtPencarian.TabIndex = 2;
             // 
             // btnCari
             // 
             btnCari.BackColor = Color.FromArgb(53, 92, 69);
             btnCari.Cursor = Cursors.Hand;
+            btnCari.FlatAppearance.BorderSize = 0;
             btnCari.FlatStyle = FlatStyle.Flat;
             btnCari.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCari.ForeColor = Color.White;
-            btnCari.Location = new Point(345, 125);
+            btnCari.Location = new Point(345, 123);
             btnCari.Margin = new Padding(4, 5, 4, 5);
             btnCari.Name = "btnCari";
             btnCari.Size = new Size(85, 35);
@@ -83,27 +86,31 @@ namespace SiMewah.Views.Burung
             // 
             // btnTambah
             // 
+            btnTambah.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnTambah.BackColor = Color.FromArgb(53, 92, 69);
             btnTambah.Cursor = Cursors.Hand;
+            btnTambah.FlatAppearance.BorderSize = 0;
             btnTambah.FlatStyle = FlatStyle.Flat;
             btnTambah.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnTambah.ForeColor = Color.White;
-            btnTambah.Location = new Point(790, 125);
+            btnTambah.Location = new Point(675, 123);
             btnTambah.Margin = new Padding(4, 5, 4, 5);
             btnTambah.Name = "btnTambah";
-            btnTambah.Size = new Size(120, 38);
+            btnTambah.Size = new Size(130, 38);
             btnTambah.TabIndex = 4;
             btnTambah.Text = "Tambah Burung";
             btnTambah.UseVisualStyleBackColor = false;
             // 
             // btnUbah
             // 
+            btnUbah.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnUbah.BackColor = Color.FromArgb(143, 175, 145);
             btnUbah.Cursor = Cursors.Hand;
+            btnUbah.FlatAppearance.BorderSize = 0;
             btnUbah.FlatStyle = FlatStyle.Flat;
             btnUbah.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUbah.ForeColor = Color.White;
-            btnUbah.Location = new Point(920, 125);
+            btnUbah.ForeColor = Color.FromArgb(48, 56, 50);
+            btnUbah.Location = new Point(820, 123);
             btnUbah.Margin = new Padding(4, 5, 4, 5);
             btnUbah.Name = "btnUbah";
             btnUbah.Size = new Size(120, 38);
@@ -127,7 +134,8 @@ namespace SiMewah.Views.Burung
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvBurung.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dgvBurung.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvBurung.ColumnHeadersHeight = 38;
+            dgvBurung.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvBurung.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6 });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.White;
@@ -146,8 +154,9 @@ namespace SiMewah.Views.Burung
             dgvBurung.ReadOnly = true;
             dgvBurung.RowHeadersVisible = false;
             dgvBurung.RowHeadersWidth = 62;
+            dgvBurung.RowTemplate.Height = 34;
             dgvBurung.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBurung.Size = new Size(1015, 420);
+            dgvBurung.Size = new Size(905, 440);
             dgvBurung.TabIndex = 6;
             // 
             // dataGridViewTextBoxColumn1
@@ -214,7 +223,7 @@ namespace SiMewah.Views.Burung
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
+            ClientSize = new Size(975, 660);
             Controls.Add(label1);
             Controls.Add(lblJudul);
             Controls.Add(txtPencarian);
