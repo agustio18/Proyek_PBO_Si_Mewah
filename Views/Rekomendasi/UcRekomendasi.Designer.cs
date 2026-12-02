@@ -39,14 +39,14 @@
             // cmbBurung
             // 
             cmbBurung.FormattingEnabled = true;
-            cmbBurung.Location = new Point(57, 29);
+            cmbBurung.Location = new Point(72, 29);
             cmbBurung.Name = "cmbBurung";
-            cmbBurung.Size = new Size(121, 23);
+            cmbBurung.Size = new Size(190, 23);
             cmbBurung.TabIndex = 0;
             // 
             // btnAnalisis
             // 
-            btnAnalisis.Location = new Point(210, 24);
+            btnAnalisis.Location = new Point(289, 29);
             btnAnalisis.Name = "btnAnalisis";
             btnAnalisis.Size = new Size(78, 30);
             btnAnalisis.TabIndex = 1;
@@ -58,7 +58,7 @@
             // 
             lblhasil.AutoSize = true;
             lblhasil.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblhasil.Location = new Point(26, 109);
+            lblhasil.Location = new Point(26, 123);
             lblhasil.Name = "lblhasil";
             lblhasil.Size = new Size(58, 30);
             lblhasil.TabIndex = 2;
@@ -67,9 +67,9 @@
             // lblketerangan
             // 
             lblketerangan.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblketerangan.Location = new Point(26, 174);
+            lblketerangan.Location = new Point(26, 211);
             lblketerangan.Name = "lblketerangan";
-            lblketerangan.Size = new Size(107, 30);
+            lblketerangan.Size = new Size(738, 187);
             lblketerangan.TabIndex = 3;
             lblketerangan.Text = "Keteragan";
             // 

@@ -29,7 +29,6 @@ namespace SiMewah.Controllers
             DataEvaluasiBurung eval = _repository.GetDataEvaluasi(idBurungBetina);
             var rek = new Rekomendasi { IdBurung = idBurungBetina };
 
-            // Rule 1: Minimal 3 kali siklus penetasan
             if (eval.TotalSiklus < 3)
             {
                 rek.HasilRekomendasi = "Lakukan Perkawinan Lagi";
@@ -38,36 +37,47 @@ namespace SiMewah.Controllers
             else
             {
                 double persen = eval.HitungPersentaseMenetas();
+                bool vitaminStandar = eval.JumlahVitaminBulanIni >= 10; 
 
-                // Rule 2: Daya tetas rendah (<= 30%) TAPI vitamin kurang
-                if (persen <= 30.0 && eval.JumlahVitaminBulanIni < 2)
+                if (persen <= 30.0)
                 {
-                    rek.HasilRekomendasi = "Tingkatkan Nutrisi";
-                    rek.Keterangan = $"Daya tetas rendah ({persen:F1}%), namun vitamin kurang ({eval.JumlahVitaminBulanIni}x/bulan). Perbaiki pemberian vitamin dahulu sebelum mengganti indukan.";
+                    if (!vitaminStandar)
+                    {
+                        rek.HasilRekomendasi = "Tambahkan Vitamin Lagi";
+                        rek.Keterangan = $"Daya tetas rendah ({persen:F1}%) dan pemberian vitamin masih kurang ({eval.JumlahVitaminBulanIni}x/30 hari, standar minimal 10x atau 3 hari sekali). Tambahkan vitamin terlebih dahulu.";
+                    }
+                    else
+                    {
+                        rek.HasilRekomendasi = "Tidak Layak Dijadikan Indukan, Sebaiknya Dijual Saja";
+                        rek.Keterangan = $"Daya tetas tetap rendah ({persen:F1}%) meskipun pemberian vitamin sudah memenuhi standar ({eval.JumlahVitaminBulanIni}x/30 hari). Indukan tidak layak dipertahankan untuk perkawinan berikutnya.";
+                    }
                 }
-                // Rule 3: Daya tetas rendah (<= 30%) PADAHAL vitamin rutin
-                else if (persen <= 30.0 && eval.JumlahVitaminBulanIni >= 2)
-                {
-                    rek.HasilRekomendasi = "Pemeriksaan Medis";
-                    rek.Keterangan = $"Daya tetas sangat rendah ({persen:F1}%) meski vitamin rutin. Perlu pemeriksaan medis fertilitas atau disarankan untuk dijual.";
-                }
-                // Rule 4: Daya tetas sedang (31% - 60%) dan pakan/vitamin kurang
-                else if (persen <= 60.0 && (eval.JumlahPakanBulanIni < 15 || eval.JumlahVitaminBulanIni < 2))
-                {
-                    rek.HasilRekomendasi = "Tingkatkan Nutrisi";
-                    rek.Keterangan = $"Daya tetas sedang ({persen:F1}%), tetapi perawatan pakan/vitamin belum optimal. Tingkatkan nutrisi lagi untuk hasil maksimal.";
-                }
-                // Rule 5: Daya tetas sedang (31% - 60%) dan perawatan baik
                 else if (persen <= 60.0)
                 {
-                    rek.HasilRekomendasi = "Siap Kawin";
-                    rek.Keterangan = $"Performa penetasan stabil ({persen:F1}%) dengan perawatan baik. Layak dilanjutkan untuk siklus kawin berikutnya.";
+                    if (!vitaminStandar)
+                    {
+                        rek.HasilRekomendasi = "Tambahkan Vitamin Lagi";
+                        rek.Keterangan = $"Daya tetas tergolong sedang ({persen:F1}%), namun pemberian vitamin masih kurang ({eval.JumlahVitaminBulanIni}x/30 hari). Tambahkan vitamin sesuai standar agar performa penetasan meningkat.";
+                    }
+                    else
+                    {
+                        rek.HasilRekomendasi = "Indukan Cadangan";
+                        rek.Keterangan = $"Performa penetasan stabil di tingkat sedang ({persen:F1}%) dengan pemberian vitamin yang sudah standar ({eval.JumlahVitaminBulanIni}x/30 hari). Layak dipertahankan sebagai indukan cadangan sambil dipantau siklus berikutnya.";
+                    }
                 }
-                // Rule 6: Daya tetas unggul (> 60%)
+
                 else
                 {
-                    rek.HasilRekomendasi = "Siap Kawin";
-                    rek.Keterangan = $"Indukan unggulan! Keberhasilan menetas mencapai {persen:F1}%. Sangat layak dipertahankan sebagai indukan utama.";
+                    if (!vitaminStandar)
+                    {
+                        rek.HasilRekomendasi = "Tetapkan sebagai Indukan (Pantau Anakan)";
+                        rek.Keterangan = $"Hasil produksi penetasan sudah sangat baik ({persen:F1}%), tetapi pemberian vitamin kurang ({eval.JumlahVitaminBulanIni}x/30 hari). Tetapkan sebagai indukan namun perlu dipantau terus kualitas dan kesehatan anakannya serta cukupi vitaminnya.";
+                    }
+                    else
+                    {
+                        rek.HasilRekomendasi = "Tetapkan sebagai Indukan";
+                        rek.Keterangan = $"Indukan unggulan! Keberhasilan menetas mencapai {persen:F1}% dengan pemberian vitamin yang sudah standar ({eval.JumlahVitaminBulanIni}x/30 hari). Sangat layak ditetapkan sebagai indukan utama.";
+                    }
                 }
             }
 
