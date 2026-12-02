@@ -1,4 +1,7 @@
-﻿using Npgsql;
+﻿
+using System;
+using System.Collections.Generic;
+using Npgsql;
 using SiMewah.Data;
 using SiMewah.Models;
 
@@ -6,17 +9,31 @@ namespace SiMewah.Repositories
 {
     public class PenetasanRepository : IRepository<Penetasan>
     {
+        // Menambahkan data penetasan
         public void Tambah(Penetasan data)
         {
+            ArgumentNullException.ThrowIfNull(data);
+
             using var connection = DatabaseConnection.GetConnection();
             connection.Open();
 
             string query = @"
                 INSERT INTO penetasan
-                (id_penetasan, tanggal_pencatatan,
-                 jumlah_menetas, jumlah_gagal, id_telur)
+                (
+                    id_penetasan,
+                    tanggal_pencatatan,
+                    jumlah_menetas,
+                    jumlah_gagal,
+                    id_telur
+                )
                 VALUES
-                (@id, @tanggal, @menetas, @gagal, @telur)";
+                (
+                    @id,
+                    @tanggal,
+                    @menetas,
+                    @gagal,
+                    @telur
+                )";
 
             using var command = new NpgsqlCommand(query, connection);
 
@@ -26,17 +43,28 @@ namespace SiMewah.Repositories
             command.Parameters.AddWithValue("@gagal", data.JumlahGagal);
             command.Parameters.AddWithValue("@telur", data.IdTelur);
 
-            command.ExecuteNonQuery();
+            int barisTerpengaruh = command.ExecuteNonQuery();
+
+            if (barisTerpengaruh != 1)
+            {
+                throw new InvalidOperationException(
+                    "Data penetasan gagal ditambahkan."
+                );
+            }
         }
 
+        // Mengubah data penetasan
         public void Ubah(Penetasan data)
         {
+            ArgumentNullException.ThrowIfNull(data);
+
             using var connection = DatabaseConnection.GetConnection();
             connection.Open();
 
             string query = @"
                 UPDATE penetasan
-                SET jumlah_menetas = @menetas,
+                SET
+                    jumlah_menetas = @menetas,
                     jumlah_gagal = @gagal
                 WHERE id_penetasan = @id";
 
@@ -46,16 +74,29 @@ namespace SiMewah.Repositories
             command.Parameters.AddWithValue("@menetas", data.JumlahMenetas);
             command.Parameters.AddWithValue("@gagal", data.JumlahGagal);
 
-            command.ExecuteNonQuery();
+            int barisTerpengaruh = command.ExecuteNonQuery();
+
+            if (barisTerpengaruh != 1)
+            {
+                throw new InvalidOperationException(
+                    "Data penetasan tidak ditemukan atau gagal diperbarui."
+                );
+            }
         }
 
+        // Mengambil data berdasarkan ID penetasan
         public Penetasan? GetById(Guid id)
         {
             using var connection = DatabaseConnection.GetConnection();
             connection.Open();
 
             string query = @"
-                SELECT *
+                SELECT
+                    id_penetasan,
+                    tanggal_pencatatan,
+                    jumlah_menetas,
+                    jumlah_gagal,
+                    id_telur
                 FROM penetasan
                 WHERE id_penetasan = @id";
 
@@ -78,13 +119,19 @@ namespace SiMewah.Repositories
             return null;
         }
 
+        // Mengambil data berdasarkan ID kelompok telur
         public Penetasan? GetByIdTelur(Guid idTelur)
         {
             using var connection = DatabaseConnection.GetConnection();
             connection.Open();
 
             string query = @"
-                SELECT *
+                SELECT
+                    id_penetasan,
+                    tanggal_pencatatan,
+                    jumlah_menetas,
+                    jumlah_gagal,
+                    id_telur
                 FROM penetasan
                 WHERE id_telur = @idTelur";
 
@@ -107,6 +154,7 @@ namespace SiMewah.Repositories
             return null;
         }
 
+        // Mengambil seluruh data penetasan
         public List<Penetasan> GetAll()
         {
             List<Penetasan> daftar = new List<Penetasan>();
@@ -115,7 +163,12 @@ namespace SiMewah.Repositories
             connection.Open();
 
             string query = @"
-                SELECT *
+                SELECT
+                    id_penetasan,
+                    tanggal_pencatatan,
+                    jumlah_menetas,
+                    jumlah_gagal,
+                    id_telur
                 FROM penetasan
                 ORDER BY tanggal_pencatatan DESC";
 

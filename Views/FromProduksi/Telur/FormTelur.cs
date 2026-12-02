@@ -1,6 +1,5 @@
 ﻿
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -9,7 +8,6 @@ using SiMewah.Repositories;
 
 using ModelBurung = SiMewah.Models.Burung;
 using ModelKandang = SiMewah.Models.Kandang;
-using ModelPerkawinan = SiMewah.Models.Perkawinan;
 
 namespace SiMewah.Views.Produksi.Telur
 {
@@ -32,9 +30,9 @@ namespace SiMewah.Views.Produksi.Telur
         {
             get
             {
-                return cmbPerkawinan.SelectedValue == null
-                    ? Guid.Empty
-                    : (Guid)cmbPerkawinan.SelectedValue;
+                return cmbPerkawinan.SelectedValue is Guid id
+                    ? id
+                    : Guid.Empty;
             }
         }
 
@@ -74,7 +72,11 @@ namespace SiMewah.Views.Produksi.Telur
         ) : this()
         {
             dtpTanggal.Value = tanggal;
-            numJumlah.Value = jumlah;
+            numJumlah.Value = Math.Clamp(
+                jumlah,
+                (int)numJumlah.Minimum,
+                (int)numJumlah.Maximum
+            );
 
             cmbPerkawinan.SelectedValue = idPerkawinan;
 
@@ -84,6 +86,19 @@ namespace SiMewah.Views.Produksi.Telur
 
             lblJudul.Text = "Ubah Data Telur";
             Text = "Ubah Data Telur";
+
+            if (IdPerkawinan != idPerkawinan)
+            {
+                btnSimpan.Enabled = false;
+
+                MessageBox.Show(
+                    "Data perkawinan lama tidak ditemukan. " +
+                    "Data telur tidak dapat diubah.",
+                    "Kesalahan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
 
         // Memuat pilihan perkawinan dari database
@@ -118,9 +133,10 @@ namespace SiMewah.Views.Produksi.Telur
                     };
                 }).ToList();
 
-                cmbPerkawinan.DataSource = pilihan;
+                cmbPerkawinan.DataSource = null;
                 cmbPerkawinan.DisplayMember = "Keterangan";
                 cmbPerkawinan.ValueMember = "IdPerkawinan";
+                cmbPerkawinan.DataSource = pilihan;
 
                 if (pilihan.Count == 0)
                 {
@@ -128,12 +144,16 @@ namespace SiMewah.Views.Produksi.Telur
 
                     MessageBox.Show(
                         "Belum ada data perkawinan. " +
-                        "Tambahkan data perkawinan terlebih dahulu."
+                        "Tambahkan data perkawinan terlebih dahulu.",
+                        "Informasi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
                     );
                 }
             }
             catch (Exception ex)
             {
+                cmbPerkawinan.DataSource = null;
                 btnSimpan.Enabled = false;
 
                 MessageBox.Show(
@@ -148,19 +168,27 @@ namespace SiMewah.Views.Produksi.Telur
         // Tombol Simpan
         private void btnSimpan_Click(object? sender, EventArgs e)
         {
-            if (cmbPerkawinan.SelectedValue == null)
+            if (IdPerkawinan == Guid.Empty)
             {
                 MessageBox.Show(
-                    "Pilih data perkawinan terlebih dahulu."
+                    "Pilih data perkawinan terlebih dahulu.",
+                    "Peringatan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
                 );
+
                 return;
             }
 
-            if (numJumlah.Value <= 0)
+            if (JumlahTelur <= 0)
             {
                 MessageBox.Show(
-                    "Jumlah telur harus lebih dari 0."
+                    "Jumlah telur harus lebih dari 0.",
+                    "Peringatan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
                 );
+
                 return;
             }
 

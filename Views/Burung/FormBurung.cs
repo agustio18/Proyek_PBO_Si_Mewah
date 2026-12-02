@@ -195,5 +195,10 @@ namespace SiMewah.Views.Burung
                 return _tampilan;
             }
         }
+
+        private void FormBurung_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -62,7 +62,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             dgvPenetasan.Columns[0].DefaultCellStyle.Format = "dd/MM/yyyy";
         }
 
-        // Memuat data dari database
+        // Memuat data penetasan dari database
         private void MuatDataPenetasan()
         {
             try
@@ -72,22 +72,33 @@ namespace SiMewah.Views.Produksi.Penetasan
                 var daftarTelur = _telurController.GetAll();
                 var daftarPenetasan = _penetasanController.GetAll();
 
-                var daftarKeteranganTelur = new Dictionary<Guid, string>();
+                var daftarKeteranganTelur =
+                    new Dictionary<Guid, string>();
 
+                // Membuat keterangan kelompok telur
                 foreach (ModelTelur telur in daftarTelur)
                 {
                     daftarKeteranganTelur[telur.IdTelur] =
-                        $"{telur.TanggalTelur:dd/MM/yyyy} | {telur.JumlahTelur} telur";
+                        $"{telur.TanggalTelur:dd/MM/yyyy} | " +
+                        $"{telur.JumlahTelur} telur";
                 }
 
+                // Menampilkan seluruh data penetasan
                 foreach (ModelPenetasan penetasan in daftarPenetasan)
                 {
-                    string keteranganTelur = daftarKeteranganTelur.ContainsKey(penetasan.IdTelur)
-                        ? daftarKeteranganTelur[penetasan.IdTelur]
-                        : "Data telur tidak ditemukan";
+                    string keteranganTelur;
+
+                    if (!daftarKeteranganTelur.TryGetValue(
+                        penetasan.IdTelur,
+                        out keteranganTelur!))
+                    {
+                        keteranganTelur = "Data telur tidak ditemukan";
+                    }
 
                     dgvPenetasan.Rows.Add(
-                        penetasan.TanggalPencatatan.ToDateTime(TimeOnly.MinValue),
+                        penetasan.TanggalPencatatan.ToDateTime(
+                            TimeOnly.MinValue
+                        ),
                         keteranganTelur,
                         penetasan.JumlahMenetas,
                         penetasan.JumlahGagal,
@@ -127,7 +138,12 @@ namespace SiMewah.Views.Produksi.Penetasan
 
                         MuatDataPenetasan();
 
-                        MessageBox.Show("Data penetasan berhasil ditambahkan.");
+                        MessageBox.Show(
+                            "Data penetasan berhasil ditambahkan.",
+                            "Informasi",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
                     }
                     catch (Exception ex)
                     {
@@ -147,20 +163,59 @@ namespace SiMewah.Views.Produksi.Penetasan
         {
             if (dgvPenetasan.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Pilih data penetasan yang ingin diubah.");
+                MessageBox.Show(
+                    "Pilih data penetasan yang ingin diubah.",
+                    "Peringatan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
                 return;
             }
 
             try
             {
-                Guid idPenetasan = Guid.Parse(
-                    dgvPenetasan.SelectedRows[0].Cells["colId"].Value.ToString()!
-                );
+                // Mengambil ID dari baris yang dipilih
+                string nilaiId = Convert.ToString(
+                    dgvPenetasan.SelectedRows[0]
+                        .Cells["colId"].Value
+                ) ?? "";
 
-                ModelPenetasan dataLama = _penetasanController.GetById(idPenetasan);
+                if (!Guid.TryParse(nilaiId, out Guid idPenetasan))
+                {
+                    MessageBox.Show(
+                        "ID data penetasan tidak valid.",
+                        "Kesalahan",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
 
+                    return;
+                }
+
+                // Mengambil data lama dari database
+                ModelPenetasan? dataLama =
+                    _penetasanController.GetById(idPenetasan);
+
+                // Memastikan data masih tersedia
+                if (dataLama == null)
+                {
+                    MessageBox.Show(
+                        "Data penetasan tidak ditemukan.",
+                        "Kesalahan",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+
+                    MuatDataPenetasan();
+                    return;
+                }
+
+                // Membuka form edit dengan data sebelumnya
                 using (FormPenetasan form = new FormPenetasan(
-                    dataLama.TanggalPencatatan.ToDateTime(TimeOnly.MinValue),
+                    dataLama.TanggalPencatatan.ToDateTime(
+                        TimeOnly.MinValue
+                    ),
                     dataLama.JumlahMenetas,
                     dataLama.JumlahGagal,
                     dataLama.IdTelur
@@ -180,7 +235,12 @@ namespace SiMewah.Views.Produksi.Penetasan
 
                         MuatDataPenetasan();
 
-                        MessageBox.Show("Data penetasan berhasil diubah.");
+                        MessageBox.Show(
+                            "Data penetasan berhasil diubah.",
+                            "Informasi",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
                     }
                 }
             }
@@ -202,13 +262,17 @@ namespace SiMewah.Views.Produksi.Penetasan
 
             foreach (DataGridViewRow baris in dgvPenetasan.Rows)
             {
-                if (baris.IsNewRow) continue;
+                if (baris.IsNewRow)
+                    continue;
 
                 bool cocok = false;
 
+                // Pencarian berdasarkan tanggal, kelompok telur,
+                // jumlah menetas, dan jumlah gagal.
                 for (int i = 0; i < 4; i++)
                 {
-                    string nilai = baris.Cells[i].Value?.ToString() ?? "";
+                    string nilai =
+                        Convert.ToString(baris.Cells[i].Value) ?? "";
 
                     if (nilai.Contains(
                         kataKunci,

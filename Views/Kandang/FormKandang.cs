@@ -99,5 +99,10 @@ namespace SiMewah.Views.Kandang
             DialogResult = DialogResult.Cancel;
             Close();
         }
+
+        private void FormKandang_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

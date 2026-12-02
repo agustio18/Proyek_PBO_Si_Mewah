@@ -9,6 +9,7 @@ using SiMewah.Repositories;
 
 using ModelBurung = SiMewah.Models.Burung;
 using ModelKandang = SiMewah.Models.Kandang;
+using ModelTelur = SiMewah.Models.Telur;
 
 namespace SiMewah.Views.Produksi.Telur
 {
@@ -24,12 +25,27 @@ namespace SiMewah.Views.Produksi.Telur
         {
             InitializeComponent();
 
+            // Repository telur
+            IRepository<ModelTelur> telurRepository =
+                new TelurRepository();
+
+            // Repository perkawinan
+            IRepository<SiMewah.Models.Perkawinan> perkawinanRepository =
+                new PerkawinanRepository();
+
+            // Repository penetasan
+            IRepository<SiMewah.Models.Penetasan> penetasanRepository =
+                new PenetasanRepository();
+
+            // Controller telur dengan seluruh dependency
             _telurController = new TelurController(
-                new TelurRepository()
+                telurRepository,
+                perkawinanRepository,
+                penetasanRepository
             );
 
             _perkawinanController = new PerkawinanController(
-                new PerkawinanRepository()
+                perkawinanRepository
             );
 
             IRepository<ModelBurung> burungRepository =
@@ -61,17 +77,23 @@ namespace SiMewah.Views.Produksi.Telur
             foreach (var perkawinan in daftarPerkawinan)
             {
                 string jantan = daftarBurung
-                    .FirstOrDefault(b => b.IdBurung == perkawinan.IdBurungJantan)
+                    .FirstOrDefault(
+                        b => b.IdBurung == perkawinan.IdBurungJantan
+                    )
                     ?.KodeBurung ?? "Tidak ditemukan";
 
                 string betina = daftarBurung
-                    .FirstOrDefault(b => b.IdBurung == perkawinan.IdBurungBetina)
+                    .FirstOrDefault(
+                        b => b.IdBurung == perkawinan.IdBurungBetina
+                    )
                     ?.KodeBurung ?? "Tidak ditemukan";
 
                 string keterangan =
-                    $"{perkawinan.TanggalPerkawinan:dd/MM/yyyy} | {jantan} - {betina}";
+                    $"{perkawinan.TanggalPerkawinan:dd/MM/yyyy} | " +
+                    $"{jantan} - {betina}";
 
-                _daftarPerkawinan[perkawinan.IdPerkawinan] = keterangan;
+                _daftarPerkawinan[perkawinan.IdPerkawinan] =
+                    keterangan;
             }
         }
 
@@ -88,21 +110,32 @@ namespace SiMewah.Views.Produksi.Telur
 
                 foreach (var telur in daftarTelur)
                 {
-                    string perkawinan =
-                        _daftarPerkawinan.TryGetValue(
-                            telur.IdPerkawinan,
-                            out string? keterangan
-                        )
-                        ? keterangan
-                        : "Tidak ditemukan";
+                    string perkawinan;
+
+                    if (!_daftarPerkawinan.TryGetValue(
+                        telur.IdPerkawinan,
+                        out string? keterangan))
+                    {
+                        perkawinan = "Tidak ditemukan";
+                    }
+                    else
+                    {
+                        perkawinan = keterangan;
+                    }
 
                     dgvTelur.Rows.Add(
-                        telur.TanggalTelur.ToDateTime(TimeOnly.MinValue),
+                        telur.TanggalTelur.ToDateTime(
+                            TimeOnly.MinValue
+                        ),
                         telur.JumlahTelur,
                         perkawinan,
                         telur.IdTelur
                     );
                 }
+
+                // Memastikan seluruh data kembali ditampilkan
+                // setelah tabel dimuat ulang.
+                txtPencarian.Clear();
             }
             catch (Exception ex)
             {
@@ -124,7 +157,7 @@ namespace SiMewah.Views.Produksi.Telur
                 {
                     try
                     {
-                        var data = new SiMewah.Models.Telur(
+                        ModelTelur data = new ModelTelur(
                             DateOnly.FromDateTime(form.TanggalTelur),
                             form.JumlahTelur,
                             form.IdPerkawinan
@@ -134,7 +167,12 @@ namespace SiMewah.Views.Produksi.Telur
 
                         MuatDataTelur();
 
-                        MessageBox.Show("Data telur berhasil ditambahkan.");
+                        MessageBox.Show(
+                            "Data telur berhasil ditambahkan.",
+                            "Informasi",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
                     }
                     catch (Exception ex)
                     {
@@ -154,34 +192,63 @@ namespace SiMewah.Views.Produksi.Telur
         {
             if (dgvTelur.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Pilih data telur yang ingin diubah.");
+                MessageBox.Show(
+                    "Pilih data telur yang ingin diubah.",
+                    "Peringatan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
                 return;
             }
 
             try
             {
-                Guid idTelur = Guid.Parse(
+                string nilaiId = Convert.ToString(
                     dgvTelur.SelectedRows[0]
-                    .Cells["colId"].Value.ToString()!
-                );
+                        .Cells["colId"].Value
+                ) ?? "";
 
-                var dataLama = _telurController.GetById(idTelur);
+                if (!Guid.TryParse(nilaiId, out Guid idTelur))
+                {
+                    MessageBox.Show(
+                        "ID data telur tidak valid.",
+                        "Kesalahan",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+
+                    return;
+                }
+
+                // Mengambil data lama dari database
+                ModelTelur? dataLama =
+                    _telurController.GetById(idTelur);
 
                 if (dataLama == null)
                 {
-                    MessageBox.Show("Data telur tidak ditemukan.");
+                    MessageBox.Show(
+                        "Data telur tidak ditemukan.",
+                        "Informasi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+
+                    MuatDataTelur();
                     return;
                 }
 
                 using (FormTelur form = new FormTelur(
-                    dataLama.TanggalTelur.ToDateTime(TimeOnly.MinValue),
+                    dataLama.TanggalTelur.ToDateTime(
+                        TimeOnly.MinValue
+                    ),
                     dataLama.JumlahTelur,
                     dataLama.IdPerkawinan
                 ))
                 {
                     if (form.ShowDialog() == DialogResult.OK)
                     {
-                        var dataBaru = new SiMewah.Models.Telur(
+                        ModelTelur dataBaru = new ModelTelur(
                             dataLama.IdTelur,
                             dataLama.TanggalTelur,
                             form.JumlahTelur,
@@ -192,7 +259,12 @@ namespace SiMewah.Views.Produksi.Telur
 
                         MuatDataTelur();
 
-                        MessageBox.Show("Data telur berhasil diubah.");
+                        MessageBox.Show(
+                            "Data telur berhasil diubah.",
+                            "Informasi",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
                     }
                 }
             }
@@ -214,19 +286,41 @@ namespace SiMewah.Views.Produksi.Telur
 
             foreach (DataGridViewRow row in dgvTelur.Rows)
             {
-                string tanggal = row.Cells["colTanggal"].Value?
-                    .ToString() ?? "";
+                if (row.IsNewRow)
+                    continue;
 
-                string jumlah = row.Cells["colJumlah"].Value?
-                    .ToString() ?? "";
+                string tanggal =
+                    Convert.ToString(
+                        row.Cells["colTanggal"].Value
+                    ) ?? "";
 
-                string perkawinan = row.Cells["colPerkawinan"].Value?
-                    .ToString() ?? "";
+                string jumlah =
+                    Convert.ToString(
+                        row.Cells["colJumlah"].Value
+                    ) ?? "";
 
-                row.Visible =
-                    tanggal.Contains(kataKunci, StringComparison.OrdinalIgnoreCase) ||
-                    jumlah.Contains(kataKunci, StringComparison.OrdinalIgnoreCase) ||
-                    perkawinan.Contains(kataKunci, StringComparison.OrdinalIgnoreCase);
+                string perkawinan =
+                    Convert.ToString(
+                        row.Cells["colPerkawinan"].Value
+                    ) ?? "";
+
+                bool cocok =
+                    tanggal.Contains(
+                        kataKunci,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                    ||
+                    jumlah.Contains(
+                        kataKunci,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                    ||
+                    perkawinan.Contains(
+                        kataKunci,
+                        StringComparison.OrdinalIgnoreCase
+                    );
+
+                row.Visible = cocok;
             }
         }
     }

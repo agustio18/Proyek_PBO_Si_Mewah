@@ -160,5 +160,10 @@ namespace SiMewah.Views.Kandang
                 btnUbah_Click(sender, e);
             }
         }
+
+        private void dgvKandang_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
