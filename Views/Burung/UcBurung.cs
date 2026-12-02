@@ -187,5 +187,10 @@ namespace SiMewah.Views.Burung
                 btnUbah_Click(sender, e);
             }
         }
+
+        private void UcBurung_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

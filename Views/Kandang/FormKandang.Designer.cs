@@ -40,10 +40,9 @@ namespace SiMewah.Views.Kandang
             lblJudul.BackColor = Color.Transparent;
             lblJudul.Font = new Font("Segoe UI", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
-            lblJudul.Location = new Point(35, 25);
-            lblJudul.Margin = new Padding(4, 0, 4, 0);
+            lblJudul.Location = new Point(24, 15);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(330, 60);
+            lblJudul.Size = new Size(224, 41);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Form Kandang";
             // 
@@ -53,10 +52,9 @@ namespace SiMewah.Views.Kandang
             lblJenis.BackColor = Color.Transparent;
             lblJenis.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblJenis.ForeColor = Color.FromArgb(48, 56, 50);
-            lblJenis.Location = new Point(35, 110);
-            lblJenis.Margin = new Padding(4, 0, 4, 0);
+            lblJenis.Location = new Point(24, 66);
             lblJenis.Name = "lblJenis";
-            lblJenis.Size = new Size(135, 25);
+            lblJenis.Size = new Size(85, 15);
             lblJenis.TabIndex = 1;
             lblJenis.Text = "Jenis Kandang";
             // 
@@ -66,10 +64,9 @@ namespace SiMewah.Views.Kandang
             cmbJenis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbJenis.ForeColor = Color.FromArgb(48, 56, 50);
             cmbJenis.FormattingEnabled = true;
-            cmbJenis.Location = new Point(35, 135);
-            cmbJenis.Margin = new Padding(4, 5, 4, 5);
+            cmbJenis.Location = new Point(24, 81);
             cmbJenis.Name = "cmbJenis";
-            cmbJenis.Size = new Size(950, 33);
+            cmbJenis.Size = new Size(666, 23);
             cmbJenis.TabIndex = 2;
             // 
             // lblKeterangan
@@ -78,10 +75,9 @@ namespace SiMewah.Views.Kandang
             lblKeterangan.BackColor = Color.Transparent;
             lblKeterangan.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKeterangan.ForeColor = Color.FromArgb(48, 56, 50);
-            lblKeterangan.Location = new Point(35, 205);
-            lblKeterangan.Margin = new Padding(4, 0, 4, 0);
+            lblKeterangan.Location = new Point(24, 123);
             lblKeterangan.Name = "lblKeterangan";
-            lblKeterangan.Size = new Size(111, 25);
+            lblKeterangan.Size = new Size(72, 15);
             lblKeterangan.TabIndex = 3;
             lblKeterangan.Text = "Keterangan";
             // 
@@ -89,12 +85,11 @@ namespace SiMewah.Views.Kandang
             // 
             txtKeterangan.BackColor = Color.White;
             txtKeterangan.ForeColor = Color.FromArgb(48, 56, 50);
-            txtKeterangan.Location = new Point(35, 230);
-            txtKeterangan.Margin = new Padding(4, 5, 4, 5);
+            txtKeterangan.Location = new Point(24, 138);
             txtKeterangan.Multiline = true;
             txtKeterangan.Name = "txtKeterangan";
             txtKeterangan.ScrollBars = ScrollBars.Vertical;
-            txtKeterangan.Size = new Size(950, 180);
+            txtKeterangan.Size = new Size(666, 110);
             txtKeterangan.TabIndex = 4;
             // 
             // btnSimpan
@@ -106,10 +101,9 @@ namespace SiMewah.Views.Kandang
             btnSimpan.FlatStyle = FlatStyle.Flat;
             btnSimpan.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSimpan.ForeColor = Color.White;
-            btnSimpan.Location = new Point(920, 590);
-            btnSimpan.Margin = new Padding(4, 5, 4, 5);
+            btnSimpan.Location = new Point(644, 354);
             btnSimpan.Name = "btnSimpan";
-            btnSimpan.Size = new Size(120, 38);
+            btnSimpan.Size = new Size(84, 23);
             btnSimpan.TabIndex = 5;
             btnSimpan.Text = "Simpan";
             btnSimpan.UseVisualStyleBackColor = false;
@@ -122,20 +116,19 @@ namespace SiMewah.Views.Kandang
             btnBatal.FlatStyle = FlatStyle.Flat;
             btnBatal.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnBatal.ForeColor = Color.FromArgb(53, 92, 69);
-            btnBatal.Location = new Point(790, 590);
-            btnBatal.Margin = new Padding(4, 5, 4, 5);
+            btnBatal.Location = new Point(553, 354);
             btnBatal.Name = "btnBatal";
-            btnBatal.Size = new Size(120, 38);
+            btnBatal.Size = new Size(84, 23);
             btnBatal.TabIndex = 6;
             btnBatal.Text = "Batal";
             btnBatal.UseVisualStyleBackColor = false;
             // 
             // FormKandang
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
+            ClientSize = new Size(755, 386);
             Controls.Add(lblJudul);
             Controls.Add(lblJenis);
             Controls.Add(cmbJenis);
@@ -144,10 +137,10 @@ namespace SiMewah.Views.Kandang
             Controls.Add(btnSimpan);
             Controls.Add(btnBatal);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 5, 4, 5);
             Name = "FormKandang";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Form Kandang";
+            Load += FormKandang_Load;
             ResumeLayout(false);
             PerformLayout();
         }

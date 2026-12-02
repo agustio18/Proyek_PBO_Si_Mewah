@@ -45,10 +45,9 @@ namespace SiMewah.Views.Kandang
             lblJudul.BackColor = Color.Transparent;
             lblJudul.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
-            lblJudul.Location = new Point(35, 25);
-            lblJudul.Margin = new Padding(4, 0, 4, 0);
+            lblJudul.Location = new Point(24, 15);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(319, 60);
+            lblJudul.Size = new Size(217, 41);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Data Kandang";
             // 
@@ -57,10 +56,9 @@ namespace SiMewah.Views.Kandang
             txtPencarian.BackColor = Color.White;
             txtPencarian.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtPencarian.ForeColor = Color.FromArgb(48, 56, 50);
-            txtPencarian.Location = new Point(35, 125);
-            txtPencarian.Margin = new Padding(4, 5, 4, 5);
+            txtPencarian.Location = new Point(24, 75);
             txtPencarian.Name = "txtPencarian";
-            txtPencarian.Size = new Size(300, 34);
+            txtPencarian.Size = new Size(211, 25);
             txtPencarian.TabIndex = 2;
             // 
             // btnCari
@@ -70,10 +68,9 @@ namespace SiMewah.Views.Kandang
             btnCari.FlatStyle = FlatStyle.Flat;
             btnCari.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCari.ForeColor = Color.White;
-            btnCari.Location = new Point(345, 125);
-            btnCari.Margin = new Padding(4, 5, 4, 5);
+            btnCari.Location = new Point(242, 75);
             btnCari.Name = "btnCari";
-            btnCari.Size = new Size(85, 35);
+            btnCari.Size = new Size(60, 21);
             btnCari.TabIndex = 3;
             btnCari.Text = "Cari";
             btnCari.UseVisualStyleBackColor = false;
@@ -85,10 +82,9 @@ namespace SiMewah.Views.Kandang
             btnTambah.FlatStyle = FlatStyle.Flat;
             btnTambah.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnTambah.ForeColor = Color.White;
-            btnTambah.Location = new Point(790, 125);
-            btnTambah.Margin = new Padding(4, 5, 4, 5);
+            btnTambah.Location = new Point(553, 75);
             btnTambah.Name = "btnTambah";
-            btnTambah.Size = new Size(120, 38);
+            btnTambah.Size = new Size(84, 23);
             btnTambah.TabIndex = 4;
             btnTambah.Text = "Tambah Kandang";
             btnTambah.UseVisualStyleBackColor = false;
@@ -100,10 +96,9 @@ namespace SiMewah.Views.Kandang
             btnUbah.FlatStyle = FlatStyle.Flat;
             btnUbah.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnUbah.ForeColor = Color.White;
-            btnUbah.Location = new Point(920, 125);
-            btnUbah.Margin = new Padding(4, 5, 4, 5);
+            btnUbah.Location = new Point(644, 75);
             btnUbah.Name = "btnUbah";
-            btnUbah.Size = new Size(120, 38);
+            btnUbah.Size = new Size(84, 23);
             btnUbah.TabIndex = 5;
             btnUbah.Text = "Ubah";
             btnUbah.UseVisualStyleBackColor = false;
@@ -136,16 +131,16 @@ namespace SiMewah.Views.Kandang
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvKandang.DefaultCellStyle = dataGridViewCellStyle2;
             dgvKandang.EnableHeadersVisualStyles = false;
-            dgvKandang.Location = new Point(38, 185);
-            dgvKandang.Margin = new Padding(4, 5, 4, 5);
+            dgvKandang.Location = new Point(27, 111);
             dgvKandang.MultiSelect = false;
             dgvKandang.Name = "dgvKandang";
             dgvKandang.ReadOnly = true;
             dgvKandang.RowHeadersVisible = false;
             dgvKandang.RowHeadersWidth = 62;
             dgvKandang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvKandang.Size = new Size(1015, 420);
+            dgvKandang.Size = new Size(710, 252);
             dgvKandang.TabIndex = 6;
+            dgvKandang.CellContentClick += dgvKandang_CellContentClick;
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -171,19 +166,20 @@ namespace SiMewah.Views.Kandang
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(120, 128, 120);
-            label1.Location = new Point(44, 73);
+            label1.Location = new Point(31, 44);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(191, 28);
+            label1.Size = new Size(133, 19);
             label1.TabIndex = 7;
             label1.Text = "Kelola data kandang";
             // 
             // UcKandang
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
+            ClientSize = new Size(755, 386);
             Controls.Add(label1);
             Controls.Add(lblJudul);
             Controls.Add(txtPencarian);
@@ -192,7 +188,6 @@ namespace SiMewah.Views.Kandang
             Controls.Add(btnUbah);
             Controls.Add(dgvKandang);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4, 5, 4, 5);
             Name = "UcKandang";
             StartPosition = FormStartPosition.CenterParent;
             ((System.ComponentModel.ISupportInitialize)dgvKandang).EndInit();

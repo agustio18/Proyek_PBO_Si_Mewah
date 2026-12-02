@@ -51,7 +51,7 @@ namespace SiMewah.Views.Burung
             lblJudul.Location = new Point(35, 25);
             lblJudul.Margin = new Padding(4, 0, 4, 0);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(288, 60);
+            lblJudul.Size = new Size(196, 41);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Data Burung";
             // 
@@ -63,7 +63,7 @@ namespace SiMewah.Views.Burung
             txtPencarian.Location = new Point(35, 125);
             txtPencarian.Margin = new Padding(4, 5, 4, 5);
             txtPencarian.Name = "txtPencarian";
-            txtPencarian.Size = new Size(300, 34);
+            txtPencarian.Size = new Size(300, 25);
             txtPencarian.TabIndex = 2;
             // 
             // btnCari
@@ -193,13 +193,13 @@ namespace SiMewah.Views.Burung
             label1.ForeColor = Color.FromArgb(120, 128, 120);
             label1.Location = new Point(45, 76);
             label1.Name = "label1";
-            label1.Size = new Size(179, 28);
+            label1.Size = new Size(125, 19);
             label1.TabIndex = 7;
             label1.Text = "Kelola data burung";
             // 
             // UcBurung
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
             ClientSize = new Size(1078, 644);
@@ -215,6 +215,7 @@ namespace SiMewah.Views.Burung
             Margin = new Padding(4, 5, 4, 5);
             Name = "UcBurung";
             StartPosition = FormStartPosition.CenterParent;
+            Load += UcBurung_Load;
             ((System.ComponentModel.ISupportInitialize)dgvBurung).EndInit();
             ResumeLayout(false);
             PerformLayout();

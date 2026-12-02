@@ -9,7 +9,7 @@ namespace SiMewah.Data
             "Port=5432;" +
             "Database=SiMewah;" +
             "Username=postgres;" +
-            "Password=Agustio1085";
+            "Password=123456";
 
         public static NpgsqlConnection GetConnection()
         {
