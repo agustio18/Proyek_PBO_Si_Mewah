@@ -74,6 +74,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // cmbTelur
             // 
+            cmbTelur.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cmbTelur.BackColor = Color.White;
             cmbTelur.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTelur.Font = new Font("Segoe UI", 9.5F);
@@ -81,7 +82,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             cmbTelur.FormattingEnabled = true;
             cmbTelur.Location = new Point(24, 118);
             cmbTelur.Name = "cmbTelur";
-            cmbTelur.Size = new Size(480, 33);
+            cmbTelur.Size = new Size(1052, 33);
             cmbTelur.TabIndex = 2;
             // 
             // lblTotalTelur
@@ -97,13 +98,14 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // txtTotalTelur
             // 
+            txtTotalTelur.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtTotalTelur.BackColor = Color.White;
             txtTotalTelur.Font = new Font("Segoe UI", 9.5F);
             txtTotalTelur.ForeColor = Color.FromArgb(48, 56, 50);
             txtTotalTelur.Location = new Point(24, 208);
             txtTotalTelur.Name = "txtTotalTelur";
             txtTotalTelur.ReadOnly = true;
-            txtTotalTelur.Size = new Size(480, 33);
+            txtTotalTelur.Size = new Size(1052, 33);
             txtTotalTelur.TabIndex = 4;
             // 
             // lblTanggal
@@ -119,11 +121,12 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // dtpTanggal
             // 
+            dtpTanggal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dtpTanggal.Font = new Font("Segoe UI", 9.5F);
             dtpTanggal.Format = DateTimePickerFormat.Short;
             dtpTanggal.Location = new Point(24, 298);
             dtpTanggal.Name = "dtpTanggal";
-            dtpTanggal.Size = new Size(480, 33);
+            dtpTanggal.Size = new Size(1052, 33);
             dtpTanggal.TabIndex = 6;
             // 
             // lblMenetas
@@ -139,10 +142,11 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // numMenetas
             // 
+            numMenetas.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             numMenetas.Font = new Font("Segoe UI", 9.5F);
             numMenetas.Location = new Point(24, 388);
             numMenetas.Name = "numMenetas";
-            numMenetas.Size = new Size(480, 33);
+            numMenetas.Size = new Size(1052, 33);
             numMenetas.TabIndex = 8;
             // 
             // lblGagal
@@ -158,14 +162,16 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // numGagal
             // 
+            numGagal.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             numGagal.Font = new Font("Segoe UI", 9.5F);
             numGagal.Location = new Point(24, 478);
             numGagal.Name = "numGagal";
-            numGagal.Size = new Size(480, 33);
+            numGagal.Size = new Size(1052, 33);
             numGagal.TabIndex = 10;
             // 
             // btnSimpan
             // 
+            btnSimpan.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnSimpan.BackColor = Color.FromArgb(53, 92, 69);
             btnSimpan.Cursor = Cursors.Hand;
             btnSimpan.FlatAppearance.BorderSize = 0;
@@ -181,6 +187,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // btnBatal
             // 
+            btnBatal.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnBatal.BackColor = Color.White;
             btnBatal.Cursor = Cursors.Hand;
             btnBatal.FlatAppearance.BorderColor = Color.FromArgb(227, 231, 225);
@@ -196,10 +203,12 @@ namespace SiMewah.Views.Produksi.Penetasan
             // 
             // FormPenetasan
             // 
+            AcceptButton = btnSimpan;
             AutoScaleDimensions = new SizeF(11F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
+            CancelButton = btnBatal;
+            ClientSize = new Size(1100, 700);
             Controls.Add(lblJudul);
             Controls.Add(lblTelur);
             Controls.Add(cmbTelur);

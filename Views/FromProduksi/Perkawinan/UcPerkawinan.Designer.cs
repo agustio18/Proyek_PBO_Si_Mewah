@@ -75,6 +75,7 @@ namespace SiMewah.Views.Produksi.Perkawinan
             tb_pencarian.ForeColor = Color.FromArgb(48, 56, 50);
             tb_pencarian.Location = new Point(24, 94);
             tb_pencarian.Name = "tb_pencarian";
+            tb_pencarian.PlaceholderText = "Cari tanggal atau kode burung";
             tb_pencarian.Size = new Size(260, 34);
             tb_pencarian.TabIndex = 2;
 
@@ -104,7 +105,7 @@ namespace SiMewah.Views.Produksi.Perkawinan
             btn_tambah_perkawinan.FlatStyle = FlatStyle.Flat;
             btn_tambah_perkawinan.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btn_tambah_perkawinan.ForeColor = Color.White;
-            btn_tambah_perkawinan.Location = new Point(506, 92);
+            btn_tambah_perkawinan.Location = new Point(506, 140);
             btn_tambah_perkawinan.Name = "btn_tambah_perkawinan";
             btn_tambah_perkawinan.Size = new Size(180, 38);
             btn_tambah_perkawinan.TabIndex = 4;
@@ -121,7 +122,7 @@ namespace SiMewah.Views.Produksi.Perkawinan
             btn_ubah.FlatStyle = FlatStyle.Flat;
             btn_ubah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btn_ubah.ForeColor = Color.FromArgb(48, 56, 50);
-            btn_ubah.Location = new Point(696, 92);
+            btn_ubah.Location = new Point(696, 140);
             btn_ubah.Name = "btn_ubah";
             btn_ubah.Size = new Size(120, 38);
             btn_ubah.TabIndex = 5;
@@ -159,14 +160,14 @@ namespace SiMewah.Views.Produksi.Perkawinan
             dg_perkawinan.DefaultCellStyle = dataGridViewCellStyle2;
             dg_perkawinan.EnableHeadersVisualStyles = false;
             dg_perkawinan.GridColor = Color.FromArgb(227, 231, 225);
-            dg_perkawinan.Location = new Point(24, 146);
+            dg_perkawinan.Location = new Point(24, 194);
             dg_perkawinan.MultiSelect = false;
             dg_perkawinan.Name = "dg_perkawinan";
             dg_perkawinan.ReadOnly = true;
             dg_perkawinan.RowHeadersVisible = false;
             dg_perkawinan.RowTemplate.Height = 36;
             dg_perkawinan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dg_perkawinan.Size = new Size(792, 415);
+            dg_perkawinan.Size = new Size(792, 372);
             dg_perkawinan.TabIndex = 6;
 
             // 
@@ -224,7 +225,7 @@ namespace SiMewah.Views.Produksi.Perkawinan
             // UcPerkawinan
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(247, 245, 237);
             Controls.Add(dg_perkawinan);
             Controls.Add(btn_tambah_perkawinan);
@@ -235,7 +236,7 @@ namespace SiMewah.Views.Produksi.Perkawinan
             Controls.Add(lbl_judul);
             Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             Name = "UcPerkawinan";
-            Size = new Size(840, 585);
+            Size = new Size(840, 590);
             Load += UcPerkawinan_Load;
             ((System.ComponentModel.ISupportInitialize)dg_perkawinan).EndInit();
             ResumeLayout(false);

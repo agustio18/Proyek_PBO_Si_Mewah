@@ -43,7 +43,7 @@ namespace SiMewah.Views.Rekomendasi
             lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
             lblJudul.Location = new Point(24, 24);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(244, 48);
+            lblJudul.Size = new Size(166, 32);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Rekomendasi";
             // 
@@ -54,7 +54,7 @@ namespace SiMewah.Views.Rekomendasi
             lblDeskripsi.ForeColor = Color.FromArgb(120, 128, 120);
             lblDeskripsi.Location = new Point(24, 62);
             lblDeskripsi.Name = "lblDeskripsi";
-            lblDeskripsi.Size = new Size(297, 28);
+            lblDeskripsi.Size = new Size(209, 19);
             lblDeskripsi.TabIndex = 1;
             lblDeskripsi.Text = "Analisis kelayakan burung betina";
             // 
@@ -64,14 +64,14 @@ namespace SiMewah.Views.Rekomendasi
             cmbBurung.Font = new Font("Segoe UI", 9.5F);
             cmbBurung.ForeColor = Color.FromArgb(48, 56, 50);
             cmbBurung.FormattingEnabled = true;
-            cmbBurung.Location = new Point(72, 29);
+            cmbBurung.Location = new Point(26, 95);
             cmbBurung.Name = "cmbBurung";
-            cmbBurung.Size = new Size(190, 23);
+            cmbBurung.Size = new Size(190, 25);
             cmbBurung.TabIndex = 0;
             // 
             // btnAnalisis
             // 
-            btnAnalisis.Location = new Point(289, 29);
+            btnAnalisis.Location = new Point(239, 82);
             btnAnalisis.Name = "btnAnalisis";
             btnAnalisis.Size = new Size(120, 38);
             btnAnalisis.TabIndex = 3;
@@ -85,16 +85,16 @@ namespace SiMewah.Views.Rekomendasi
             lblhasil.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblhasil.Location = new Point(26, 123);
             lblhasil.Name = "lblhasil";
-            lblhasil.Size = new Size(70, 32);
+            lblhasil.Size = new Size(58, 30);
             lblhasil.TabIndex = 4;
             lblhasil.Text = "Hasil";
             // 
             // lblketerangan
             // 
             lblketerangan.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblketerangan.Location = new Point(26, 211);
+            lblketerangan.Location = new Point(24, 179);
             lblketerangan.Name = "lblketerangan";
-            lblketerangan.Size = new Size(738, 187);
+            lblketerangan.Size = new Size(826, 137);
             lblketerangan.TabIndex = 3;
             lblketerangan.Text = "Keteragan";
             // 
@@ -140,10 +140,9 @@ namespace SiMewah.Views.Rekomendasi
             // 
             // UcRekomendasi
             // 
-            AutoScaleDimensions = new SizeF(11F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
             Controls.Add(dgvRiwayat);
             Controls.Add(lblketerangan);
             Controls.Add(lblhasil);
@@ -153,6 +152,7 @@ namespace SiMewah.Views.Rekomendasi
             Controls.Add(lblJudul);
             Font = new Font("Segoe UI", 9.5F);
             Name = "UcRekomendasi";
+            Size = new Size(1078, 644);
             ((System.ComponentModel.ISupportInitialize)dgvRiwayat).EndInit();
             ResumeLayout(false);
             PerformLayout();

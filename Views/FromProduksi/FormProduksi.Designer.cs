@@ -22,6 +22,7 @@ namespace SiMewah.Views.FormProduksi
             pnl_header = new Panel();
             lbl_judul = new Label();
             pnl_sidebar = new Panel();
+            lbl_menu = new Label();
             btn_penetasan = new Button();
             btn_telur = new Button();
             btn_perkawinan = new Button();
@@ -39,7 +40,7 @@ namespace SiMewah.Views.FormProduksi
             pnl_header.Dock = DockStyle.Top;
             pnl_header.Location = new Point(0, 0);
             pnl_header.Name = "pnl_header";
-            pnl_header.Size = new Size(1078, 70);
+            pnl_header.Size = new Size(1100, 70);
             pnl_header.TabIndex = 0;
             // 
             // lbl_judul
@@ -49,22 +50,35 @@ namespace SiMewah.Views.FormProduksi
             lbl_judul.ForeColor = Color.White;
             lbl_judul.Location = new Point(0, 0);
             lbl_judul.Name = "lbl_judul";
-            lbl_judul.Size = new Size(1078, 70);
+            lbl_judul.Size = new Size(1100, 70);
             lbl_judul.TabIndex = 0;
+            lbl_judul.Padding = new Padding(240, 0, 0, 0);
             lbl_judul.Text = "DATA PRODUKSI";
-            lbl_judul.TextAlign = ContentAlignment.MiddleCenter;
+            lbl_judul.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnl_sidebar
             // 
             pnl_sidebar.BackColor = Color.FromArgb(247, 245, 237);
+            pnl_sidebar.Controls.Add(lbl_menu);
             pnl_sidebar.Controls.Add(btn_penetasan);
             pnl_sidebar.Controls.Add(btn_telur);
             pnl_sidebar.Controls.Add(btn_perkawinan);
             pnl_sidebar.Dock = DockStyle.Left;
             pnl_sidebar.Location = new Point(0, 70);
             pnl_sidebar.Name = "pnl_sidebar";
-            pnl_sidebar.Size = new Size(220, 574);
+            pnl_sidebar.Size = new Size(220, 630);
             pnl_sidebar.TabIndex = 1;
+            // 
+            // lbl_menu
+            // 
+            lbl_menu.AutoSize = true;
+            lbl_menu.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lbl_menu.ForeColor = Color.FromArgb(53, 92, 69);
+            lbl_menu.Location = new Point(18, 18);
+            lbl_menu.Name = "lbl_menu";
+            lbl_menu.Size = new Size(103, 20);
+            lbl_menu.TabIndex = 0;
+            lbl_menu.Text = "Data Produksi";
             // 
             // btn_penetasan
             // 
@@ -74,7 +88,7 @@ namespace SiMewah.Views.FormProduksi
             btn_penetasan.FlatStyle = FlatStyle.Flat;
             btn_penetasan.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btn_penetasan.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_penetasan.Location = new Point(18, 166);
+            btn_penetasan.Location = new Point(18, 192);
             btn_penetasan.Name = "btn_penetasan";
             btn_penetasan.Size = new Size(184, 60);
             btn_penetasan.TabIndex = 2;
@@ -89,7 +103,7 @@ namespace SiMewah.Views.FormProduksi
             btn_telur.FlatStyle = FlatStyle.Flat;
             btn_telur.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btn_telur.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_telur.Location = new Point(18, 96);
+            btn_telur.Location = new Point(18, 122);
             btn_telur.Name = "btn_telur";
             btn_telur.Size = new Size(184, 60);
             btn_telur.TabIndex = 1;
@@ -104,7 +118,7 @@ namespace SiMewah.Views.FormProduksi
             btn_perkawinan.FlatStyle = FlatStyle.Flat;
             btn_perkawinan.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btn_perkawinan.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_perkawinan.Location = new Point(18, 26);
+            btn_perkawinan.Location = new Point(18, 52);
             btn_perkawinan.Name = "btn_perkawinan";
             btn_perkawinan.Size = new Size(184, 60);
             btn_perkawinan.TabIndex = 0;
@@ -119,7 +133,7 @@ namespace SiMewah.Views.FormProduksi
             pnl_konten.Location = new Point(220, 70);
             pnl_konten.Name = "pnl_konten";
             pnl_konten.Padding = new Padding(20);
-            pnl_konten.Size = new Size(858, 574);
+            pnl_konten.Size = new Size(880, 630);
             pnl_konten.TabIndex = 2;
             // 
             // lbl_konten
@@ -129,7 +143,7 @@ namespace SiMewah.Views.FormProduksi
             lbl_konten.ForeColor = Color.FromArgb(120, 128, 120);
             lbl_konten.Location = new Point(20, 20);
             lbl_konten.Name = "lbl_konten";
-            lbl_konten.Size = new Size(818, 534);
+            lbl_konten.Size = new Size(840, 590);
             lbl_konten.TabIndex = 0;
             lbl_konten.Text = "Silakan pilih menu Data Produksi";
             lbl_konten.TextAlign = ContentAlignment.MiddleCenter;
@@ -137,9 +151,9 @@ namespace SiMewah.Views.FormProduksi
             // FormProduksi
             // 
             AutoScaleDimensions = new SizeF(11F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
+            ClientSize = new Size(1100, 700);
             Controls.Add(pnl_konten);
             Controls.Add(pnl_sidebar);
             Controls.Add(pnl_header);
@@ -156,6 +170,7 @@ namespace SiMewah.Views.FormProduksi
         private Panel pnl_header;
         private Label lbl_judul;
         private Panel pnl_sidebar;
+        private Label lbl_menu;
         private Button btn_perkawinan;
         private Button btn_telur;
         private Button btn_penetasan;

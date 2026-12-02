@@ -48,10 +48,9 @@
             lblJudul.AutoSize = true;
             lblJudul.Font = new Font("Segoe UI", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
-            lblJudul.Location = new Point(35, 25);
-            lblJudul.Margin = new Padding(4, 0, 4, 0);
+            lblJudul.Location = new Point(24, 15);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(353, 60);
+            lblJudul.Size = new Size(239, 41);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Data Perawatan";
             // 
@@ -60,10 +59,9 @@
             lblPencarian.AutoSize = true;
             lblPencarian.Font = new Font("Segoe UI", 10F);
             lblPencarian.ForeColor = Color.FromArgb(120, 128, 120);
-            lblPencarian.Location = new Point(44, 85);
-            lblPencarian.Margin = new Padding(4, 0, 4, 0);
+            lblPencarian.Location = new Point(31, 51);
             lblPencarian.Name = "lblPencarian";
-            lblPencarian.Size = new Size(357, 28);
+            lblPencarian.Size = new Size(251, 19);
             lblPencarian.TabIndex = 1;
             lblPencarian.Text = "Kelola riwayat perawatan burung kenari";
             // 
@@ -73,10 +71,9 @@
             txtPencarian.BorderStyle = BorderStyle.FixedSingle;
             txtPencarian.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtPencarian.ForeColor = Color.FromArgb(48, 56, 50);
-            txtPencarian.Location = new Point(35, 125);
-            txtPencarian.Margin = new Padding(4, 5, 4, 5);
+            txtPencarian.Location = new Point(24, 75);
             txtPencarian.Name = "txtPencarian";
-            txtPencarian.Size = new Size(300, 34);
+            txtPencarian.Size = new Size(211, 25);
             txtPencarian.TabIndex = 2;
             // 
             // btnCari
@@ -87,10 +84,9 @@
             btnCari.FlatStyle = FlatStyle.Flat;
             btnCari.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCari.ForeColor = Color.White;
-            btnCari.Location = new Point(345, 125);
-            btnCari.Margin = new Padding(4, 5, 4, 5);
+            btnCari.Location = new Point(242, 75);
             btnCari.Name = "btnCari";
-            btnCari.Size = new Size(85, 35);
+            btnCari.Size = new Size(60, 21);
             btnCari.TabIndex = 3;
             btnCari.Text = "Cari";
             btnCari.UseVisualStyleBackColor = false;
@@ -103,10 +99,9 @@
             btnTambah.FlatStyle = FlatStyle.Flat;
             btnTambah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnTambah.ForeColor = Color.White;
-            btnTambah.Location = new Point(660, 125);
-            btnTambah.Margin = new Padding(4, 5, 4, 5);
+            btnTambah.Location = new Point(688, 73);
             btnTambah.Name = "btnTambah";
-            btnTambah.Size = new Size(120, 38);
+            btnTambah.Size = new Size(84, 23);
             btnTambah.TabIndex = 4;
             btnTambah.Text = "Tambah";
             btnTambah.UseVisualStyleBackColor = false;
@@ -119,10 +114,9 @@
             btnUbah.FlatStyle = FlatStyle.Flat;
             btnUbah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnUbah.ForeColor = Color.White;
-            btnUbah.Location = new Point(790, 125);
-            btnUbah.Margin = new Padding(4, 5, 4, 5);
+            btnUbah.Location = new Point(779, 73);
             btnUbah.Name = "btnUbah";
-            btnUbah.Size = new Size(120, 38);
+            btnUbah.Size = new Size(84, 23);
             btnUbah.TabIndex = 5;
             btnUbah.Text = "Ubah";
             btnUbah.UseVisualStyleBackColor = false;
@@ -135,10 +129,9 @@
             btnHapus.FlatStyle = FlatStyle.Flat;
             btnHapus.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnHapus.ForeColor = Color.White;
-            btnHapus.Location = new Point(920, 125);
-            btnHapus.Margin = new Padding(4, 5, 4, 5);
+            btnHapus.Location = new Point(870, 73);
             btnHapus.Name = "btnHapus";
-            btnHapus.Size = new Size(120, 38);
+            btnHapus.Size = new Size(84, 23);
             btnHapus.TabIndex = 6;
             btnHapus.Text = "Hapus";
             btnHapus.UseVisualStyleBackColor = false;
@@ -173,8 +166,7 @@
             dgvPerawatan.DefaultCellStyle = dataGridViewCellStyle2;
             dgvPerawatan.EnableHeadersVisualStyles = false;
             dgvPerawatan.GridColor = Color.FromArgb(227, 231, 225);
-            dgvPerawatan.Location = new Point(35, 185);
-            dgvPerawatan.Margin = new Padding(4, 5, 4, 5);
+            dgvPerawatan.Location = new Point(24, 111);
             dgvPerawatan.MultiSelect = false;
             dgvPerawatan.Name = "dgvPerawatan";
             dgvPerawatan.ReadOnly = true;
@@ -182,7 +174,7 @@
             dgvPerawatan.RowHeadersWidth = 62;
             dgvPerawatan.RowTemplate.Height = 34;
             dgvPerawatan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPerawatan.Size = new Size(1015, 269);
+            dgvPerawatan.Size = new Size(952, 344);
             dgvPerawatan.TabIndex = 7;
             // 
             // dataGridViewTextBoxColumn1
@@ -190,7 +182,7 @@
             dataGridViewTextBoxColumn1.FillWeight = 20F;
             dataGridViewTextBoxColumn1.HeaderText = "Kode Burung";
             dataGridViewTextBoxColumn1.MinimumWidth = 8;
-            dataGridViewTextBoxColumn1.Name = "colKodeBurung";
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             dataGridViewTextBoxColumn1.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn2
@@ -198,7 +190,7 @@
             dataGridViewTextBoxColumn2.FillWeight = 35F;
             dataGridViewTextBoxColumn2.HeaderText = "Jenis Perawatan";
             dataGridViewTextBoxColumn2.MinimumWidth = 8;
-            dataGridViewTextBoxColumn2.Name = "colJenisPerawatan";
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             dataGridViewTextBoxColumn2.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn3
@@ -206,7 +198,7 @@
             dataGridViewTextBoxColumn3.FillWeight = 20F;
             dataGridViewTextBoxColumn3.HeaderText = "Tanggal Perawatan";
             dataGridViewTextBoxColumn3.MinimumWidth = 8;
-            dataGridViewTextBoxColumn3.Name = "colTanggalPerawatan";
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
             dataGridViewTextBoxColumn3.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn4
@@ -214,23 +206,22 @@
             dataGridViewTextBoxColumn4.FillWeight = 15F;
             dataGridViewTextBoxColumn4.HeaderText = "Jumlah";
             dataGridViewTextBoxColumn4.MinimumWidth = 8;
-            dataGridViewTextBoxColumn4.Name = "colJumlah";
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
             dataGridViewTextBoxColumn4.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn5
             // 
             dataGridViewTextBoxColumn5.HeaderText = "ID";
             dataGridViewTextBoxColumn5.MinimumWidth = 8;
-            dataGridViewTextBoxColumn5.Name = "colId";
+            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             dataGridViewTextBoxColumn5.ReadOnly = true;
             dataGridViewTextBoxColumn5.Visible = false;
             // 
             // UcPerawatan
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1078, 644);
             Controls.Add(lblJudul);
             Controls.Add(lblPencarian);
             Controls.Add(txtPencarian);
@@ -239,8 +230,8 @@
             Controls.Add(btnUbah);
             Controls.Add(btnHapus);
             Controls.Add(dgvPerawatan);
-            Margin = new Padding(4, 5, 4, 5);
             Name = "UcPerawatan";
+            Size = new Size(997, 569);
             ((System.ComponentModel.ISupportInitialize)dgvPerawatan).EndInit();
             ResumeLayout(false);
             PerformLayout();

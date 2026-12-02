@@ -65,6 +65,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.txtPencarian.ForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
             this.txtPencarian.Location = new System.Drawing.Point(24, 94);
             this.txtPencarian.Name = "txtPencarian";
+            this.txtPencarian.PlaceholderText = "Cari tanggal, jumlah, atau perkawinan";
             this.txtPencarian.Size = new System.Drawing.Size(260, 34);
             this.txtPencarian.TabIndex = 2;
 
@@ -90,7 +91,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.btnTambah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTambah.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnTambah.ForeColor = System.Drawing.Color.White;
-            this.btnTambah.Location = new System.Drawing.Point(506, 92);
+            this.btnTambah.Location = new System.Drawing.Point(506, 140);
             this.btnTambah.Name = "btnTambah";
             this.btnTambah.Size = new System.Drawing.Size(180, 38);
             this.btnTambah.TabIndex = 4;
@@ -105,7 +106,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.btnUbah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUbah.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnUbah.ForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
-            this.btnUbah.Location = new System.Drawing.Point(696, 92);
+            this.btnUbah.Location = new System.Drawing.Point(696, 140);
             this.btnUbah.Name = "btnUbah";
             this.btnUbah.Size = new System.Drawing.Size(120, 38);
             this.btnUbah.TabIndex = 5;
@@ -168,7 +169,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.dgvTelur.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvTelur.EnableHeadersVisualStyles = false;
             this.dgvTelur.GridColor = System.Drawing.Color.FromArgb(227, 231, 225);
-            this.dgvTelur.Location = new System.Drawing.Point(24, 146);
+            this.dgvTelur.Location = new System.Drawing.Point(24, 194);
             this.dgvTelur.Name = "dgvTelur";
             this.dgvTelur.ReadOnly = true;
             this.dgvTelur.RowHeadersVisible = false;
@@ -176,12 +177,12 @@ namespace SiMewah.Views.Produksi.Telur
             this.dgvTelur.SelectionMode =
                 System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTelur.MultiSelect = false;
-            this.dgvTelur.Size = new System.Drawing.Size(792, 415);
+            this.dgvTelur.Size = new System.Drawing.Size(792, 372);
             this.dgvTelur.TabIndex = 6;
 
             // UcTelur
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(247, 245, 237);
             this.Controls.Add(this.lblJudul);
             this.Controls.Add(this.lblPencarian);
@@ -192,7 +193,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.Controls.Add(this.dgvTelur);
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
             this.Name = "UcTelur";
-            this.Size = new System.Drawing.Size(840, 585);
+            this.Size = new System.Drawing.Size(840, 590);
 
             ((System.ComponentModel.ISupportInitialize)(this.dgvTelur)).EndInit();
             this.ResumeLayout(false);

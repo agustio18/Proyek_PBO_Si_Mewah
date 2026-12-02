@@ -76,6 +76,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             txtPencarian.ForeColor = Color.FromArgb(48, 56, 50);
             txtPencarian.Location = new Point(24, 94);
             txtPencarian.Name = "txtPencarian";
+            txtPencarian.PlaceholderText = "Cari tanggal atau kelompok telur";
             txtPencarian.Size = new Size(260, 34);
             txtPencarian.TabIndex = 2;
 
@@ -105,7 +106,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             btnTambah.FlatStyle = FlatStyle.Flat;
             btnTambah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnTambah.ForeColor = Color.White;
-            btnTambah.Location = new Point(506, 92);
+            btnTambah.Location = new Point(506, 140);
             btnTambah.Name = "btnTambah";
             btnTambah.Size = new Size(180, 38);
             btnTambah.TabIndex = 4;
@@ -122,7 +123,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             btnUbah.FlatStyle = FlatStyle.Flat;
             btnUbah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnUbah.ForeColor = Color.FromArgb(48, 56, 50);
-            btnUbah.Location = new Point(696, 92);
+            btnUbah.Location = new Point(696, 140);
             btnUbah.Name = "btnUbah";
             btnUbah.Size = new Size(120, 38);
             btnUbah.TabIndex = 5;
@@ -160,14 +161,14 @@ namespace SiMewah.Views.Produksi.Penetasan
             dgvPenetasan.DefaultCellStyle = dataGridViewCellStyle2;
             dgvPenetasan.EnableHeadersVisualStyles = false;
             dgvPenetasan.GridColor = Color.FromArgb(227, 231, 225);
-            dgvPenetasan.Location = new Point(24, 146);
+            dgvPenetasan.Location = new Point(24, 194);
             dgvPenetasan.MultiSelect = false;
             dgvPenetasan.Name = "dgvPenetasan";
             dgvPenetasan.ReadOnly = true;
             dgvPenetasan.RowHeadersVisible = false;
             dgvPenetasan.RowTemplate.Height = 36;
             dgvPenetasan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPenetasan.Size = new Size(792, 415);
+            dgvPenetasan.Size = new Size(792, 372);
             dgvPenetasan.TabIndex = 6;
 
             // 
@@ -216,7 +217,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             // UcPenetasan
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(247, 245, 237);
             Controls.Add(lblJudul);
             Controls.Add(lblPencarian);
@@ -227,7 +228,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             Controls.Add(dgvPenetasan);
             Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             Name = "UcPenetasan";
-            Size = new Size(840, 585);
+            Size = new Size(840, 590);
             ((System.ComponentModel.ISupportInitialize)dgvPenetasan).EndInit();
             ResumeLayout(false);
             PerformLayout();

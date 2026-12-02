@@ -61,6 +61,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.lblPerkawinan.Text = "Perkawinan";
 
             // cmbPerkawinan
+            this.cmbPerkawinan.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.cmbPerkawinan.BackColor = System.Drawing.Color.White;
             this.cmbPerkawinan.DropDownStyle =
                 System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -69,7 +70,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.cmbPerkawinan.FormattingEnabled = true;
             this.cmbPerkawinan.Location = new System.Drawing.Point(24, 128);
             this.cmbPerkawinan.Name = "cmbPerkawinan";
-            this.cmbPerkawinan.Size = new System.Drawing.Size(480, 34);
+            this.cmbPerkawinan.Size = new System.Drawing.Size(1052, 34);
             this.cmbPerkawinan.TabIndex = 2;
 
             // lblTanggal
@@ -83,12 +84,13 @@ namespace SiMewah.Views.Produksi.Telur
             this.lblTanggal.Text = "Tanggal Telur";
 
             // dtpTanggal
+            this.dtpTanggal.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.dtpTanggal.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
             this.dtpTanggal.Format =
                 System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpTanggal.Location = new System.Drawing.Point(24, 218);
             this.dtpTanggal.Name = "dtpTanggal";
-            this.dtpTanggal.Size = new System.Drawing.Size(480, 34);
+            this.dtpTanggal.Size = new System.Drawing.Size(1052, 34);
             this.dtpTanggal.TabIndex = 4;
 
             // lblJumlah
@@ -102,15 +104,17 @@ namespace SiMewah.Views.Produksi.Telur
             this.lblJumlah.Text = "Jumlah Telur";
 
             // numJumlah
+            this.numJumlah.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.numJumlah.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
             this.numJumlah.Location = new System.Drawing.Point(24, 308);
             this.numJumlah.Minimum = 1;
             this.numJumlah.Maximum = 100;
             this.numJumlah.Name = "numJumlah";
-            this.numJumlah.Size = new System.Drawing.Size(480, 34);
+            this.numJumlah.Size = new System.Drawing.Size(1052, 34);
             this.numJumlah.TabIndex = 6;
 
             // btnSimpan
+            this.btnSimpan.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             this.btnSimpan.BackColor = System.Drawing.Color.FromArgb(53, 92, 69);
             this.btnSimpan.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSimpan.FlatAppearance.BorderSize = 0;
@@ -125,6 +129,7 @@ namespace SiMewah.Views.Produksi.Telur
             this.btnSimpan.UseVisualStyleBackColor = false;
 
             // btnBatal
+            this.btnBatal.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             this.btnBatal.BackColor = System.Drawing.Color.White;
             this.btnBatal.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBatal.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(227, 231, 225);
@@ -139,9 +144,11 @@ namespace SiMewah.Views.Produksi.Telur
             this.btnBatal.UseVisualStyleBackColor = false;
 
             // FormTelur
+            this.AcceptButton = this.btnSimpan;
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(247, 245, 237);
+            this.CancelButton = this.btnBatal;
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.lblJudul);
             this.Controls.Add(this.lblPerkawinan);
