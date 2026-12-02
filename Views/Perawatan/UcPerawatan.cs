@@ -9,7 +9,7 @@ using BurungModel = SiMewah.Models.Burung;
 
 namespace SiMewah.Views.Perawatan
 {
-    public partial class UcPerawatan : Form
+    public partial class UcPerawatan : UserControl
     {
         private readonly PerawatanController _controller;
         private List<PerawatanModel> _daftarPerawatan =
@@ -31,8 +31,7 @@ namespace SiMewah.Views.Perawatan
 
             InitializeComponent();
 
-            Text = "Data Perawatan";
-            StartPosition = FormStartPosition.CenterParent;
+            AutoScroll = true;
 
             btnCari.Click += btnCari_Click;
             btnTambah.Click += btnTambah_Click;

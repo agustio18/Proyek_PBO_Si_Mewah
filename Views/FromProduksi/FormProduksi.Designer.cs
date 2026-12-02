@@ -70,17 +70,18 @@ namespace SiMewah.Views.FormProduksi
             // 
             // btn_keluar
             // 
+            btn_keluar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btn_keluar.BackColor = Color.White;
             btn_keluar.Cursor = Cursors.Hand;
             btn_keluar.FlatAppearance.BorderColor = Color.FromArgb(227, 231, 225);
             btn_keluar.FlatStyle = FlatStyle.Flat;
             btn_keluar.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btn_keluar.ForeColor = Color.FromArgb(53, 92, 69);
-            btn_keluar.Location = new Point(24, 564);
+            btn_keluar.Location = new Point(24, 512);
             btn_keluar.Name = "btn_keluar";
             btn_keluar.Size = new Size(172, 38);
             btn_keluar.TabIndex = 3;
-            btn_keluar.Text = "Kembali ke Beranda";
+            btn_keluar.Text = "Kembali ke Dashboard";
             btn_keluar.UseVisualStyleBackColor = false;
             // 
             // btn_penetasan
@@ -161,9 +162,6 @@ namespace SiMewah.Views.FormProduksi
             Controls.Add(pnl_sidebar);
             Controls.Add(pnl_header);
             Font = new Font("Segoe UI", 9.5F);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            Name = "FormProduksi";
-            StartPosition = FormStartPosition.CenterScreen;
             Text = "Data Produksi";
             pnl_header.ResumeLayout(false);
             pnl_sidebar.ResumeLayout(false);

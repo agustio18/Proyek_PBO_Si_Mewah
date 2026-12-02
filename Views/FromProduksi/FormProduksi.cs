@@ -8,8 +8,10 @@ using SiMewah.Views.Produksi.Penetasan;
 
 namespace SiMewah.Views.FormProduksi
 {
-    public partial class FormProduksi : Form
+    public partial class FormProduksi : UserControl
     {
+        public event EventHandler? KembaliDiminta;
+
         public FormProduksi()
         {
             InitializeComponent();
@@ -43,15 +45,7 @@ namespace SiMewah.Views.FormProduksi
 
         private void btn_keluar_Click(object? sender, EventArgs e)
         {
-            // Menampilkan kembali Form Beranda
-            if (Owner != null)
-            {
-                Owner.Show();
-                Owner.Activate();
-            }
-
-            // Menutup FormProduksi
-            this.Close();
+            KembaliDiminta?.Invoke(this, EventArgs.Empty);
         }
 
         private void TampilkanKonten(UserControl kontrol)

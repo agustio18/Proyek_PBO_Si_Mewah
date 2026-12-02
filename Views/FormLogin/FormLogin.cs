@@ -30,6 +30,7 @@ namespace SiMewah.Views
 
             try
             {
+                lblPesan.ForeColor = Color.FromArgb(48, 56, 50);
                 bool berhasil = authController.Login(username, password);
 
                 if (berhasil)
@@ -57,7 +58,23 @@ namespace SiMewah.Views
 
         private void FormLogin_Load(object sender, EventArgs e)
         {
+            AturPosisiKartu();
+        }
 
+        private void FormLogin_Resize(object? sender, EventArgs e)
+        {
+            AturPosisiKartu();
+        }
+
+        private void AturPosisiKartu()
+        {
+            if (pnlForm == null || pnlLoginCard == null)
+            {
+                return;
+            }
+
+            pnlLoginCard.Left = Math.Max(30, (pnlForm.ClientSize.Width - pnlLoginCard.Width) / 2);
+            pnlLoginCard.Top = Math.Max(30, (pnlForm.ClientSize.Height - pnlLoginCard.Height) / 2);
         }
     }
 }

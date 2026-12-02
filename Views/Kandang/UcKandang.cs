@@ -8,7 +8,7 @@ using KandangModel = SiMewah.Models.Kandang;
 
 namespace SiMewah.Views.Kandang
 {
-    public partial class UcKandang : Form
+    public partial class UcKandang : UserControl
     {
         private readonly KandangController _controller;
         private List<KandangModel> _daftarKandang = new List<KandangModel>();
@@ -24,8 +24,7 @@ namespace SiMewah.Views.Kandang
 
             InitializeComponent();
 
-            Text = "Data Kandang";
-            StartPosition = FormStartPosition.CenterParent;
+            AutoScroll = true;
 
             btnCari.Click += btnCari_Click;
             btnTambah.Click += btnTambah_Click;

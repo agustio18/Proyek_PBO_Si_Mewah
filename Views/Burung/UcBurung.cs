@@ -9,7 +9,7 @@ using KandangModel = SiMewah.Models.Kandang;
 
 namespace SiMewah.Views.Burung
 {
-    public partial class UcBurung : Form
+    public partial class UcBurung : UserControl
     {
         private readonly BurungController _controller;
         private List<BurungModel> _daftarBurung = new List<BurungModel>();
@@ -26,8 +26,7 @@ namespace SiMewah.Views.Burung
 
             InitializeComponent();
 
-            Text = "Data Burung";
-            StartPosition = FormStartPosition.CenterParent;
+            AutoScroll = true;
 
             btnCari.Click += btnCari_Click;
             btnTambah.Click += btnTambah_Click;

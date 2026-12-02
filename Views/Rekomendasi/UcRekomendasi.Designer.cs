@@ -160,10 +160,7 @@ namespace SiMewah.Views.Rekomendasi
             Controls.Add(lblDeskripsi);
             Controls.Add(lblJudul);
             Font = new Font("Segoe UI", 9.5F);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "UcRekomendasi";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Rekomendasi";
             ((System.ComponentModel.ISupportInitialize)dgvRiwayat).EndInit();
             ResumeLayout(false);
             PerformLayout();

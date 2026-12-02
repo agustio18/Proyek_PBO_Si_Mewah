@@ -187,33 +187,43 @@
             // 
             // dataGridViewTextBoxColumn1
             // 
+            dataGridViewTextBoxColumn1.FillWeight = 20F;
+            dataGridViewTextBoxColumn1.HeaderText = "Kode Burung";
             dataGridViewTextBoxColumn1.MinimumWidth = 8;
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.Name = "colKodeBurung";
             dataGridViewTextBoxColumn1.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn2
             // 
+            dataGridViewTextBoxColumn2.FillWeight = 35F;
+            dataGridViewTextBoxColumn2.HeaderText = "Jenis Perawatan";
             dataGridViewTextBoxColumn2.MinimumWidth = 8;
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.Name = "colJenisPerawatan";
             dataGridViewTextBoxColumn2.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn3
             // 
+            dataGridViewTextBoxColumn3.FillWeight = 20F;
+            dataGridViewTextBoxColumn3.HeaderText = "Tanggal Perawatan";
             dataGridViewTextBoxColumn3.MinimumWidth = 8;
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.Name = "colTanggalPerawatan";
             dataGridViewTextBoxColumn3.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn4
             // 
+            dataGridViewTextBoxColumn4.FillWeight = 15F;
+            dataGridViewTextBoxColumn4.HeaderText = "Jumlah";
             dataGridViewTextBoxColumn4.MinimumWidth = 8;
-            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.Name = "colJumlah";
             dataGridViewTextBoxColumn4.ReadOnly = true;
             // 
             // dataGridViewTextBoxColumn5
             // 
+            dataGridViewTextBoxColumn5.HeaderText = "ID";
             dataGridViewTextBoxColumn5.MinimumWidth = 8;
-            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            dataGridViewTextBoxColumn5.Name = "colId";
             dataGridViewTextBoxColumn5.ReadOnly = true;
+            dataGridViewTextBoxColumn5.Visible = false;
             // 
             // UcPerawatan
             // 
@@ -231,8 +241,6 @@
             Controls.Add(dgvPerawatan);
             Margin = new Padding(4, 5, 4, 5);
             Name = "UcPerawatan";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Data Perawatan";
             ((System.ComponentModel.ISupportInitialize)dgvPerawatan).EndInit();
             ResumeLayout(false);
             PerformLayout();
