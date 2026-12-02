@@ -5,7 +5,7 @@ using SiMewah.Models;
 
 namespace SiMewah.Views.Rekomendasi
 {
-    public partial class UcRekomendasi : Form
+    public partial class UcRekomendasi : UserControl
     {
         private readonly RekomendasiController _controller;
 
