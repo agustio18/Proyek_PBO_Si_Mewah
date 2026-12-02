@@ -229,7 +229,6 @@ namespace SiMewah.Views.Burung
             Controls.Add(btnBatal);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 5, 4, 5);
-            MaximizeBox = false;
             Name = "FormBurung";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Form Burung";

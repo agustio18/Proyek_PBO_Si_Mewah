@@ -35,7 +35,6 @@ namespace SiMewah.Views.Rekomendasi
             dgvRiwayat = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dgvRiwayat).BeginInit();
             SuspendLayout();
-
             // 
             // lblJudul
             // 
@@ -44,34 +43,31 @@ namespace SiMewah.Views.Rekomendasi
             lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
             lblJudul.Location = new Point(24, 24);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(184, 41);
+            lblJudul.Size = new Size(244, 48);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Rekomendasi";
-
             // 
             // lblDeskripsi
             // 
             lblDeskripsi.AutoSize = true;
-            lblDeskripsi.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblDeskripsi.Font = new Font("Segoe UI", 10F);
             lblDeskripsi.ForeColor = Color.FromArgb(120, 128, 120);
             lblDeskripsi.Location = new Point(24, 62);
             lblDeskripsi.Name = "lblDeskripsi";
-            lblDeskripsi.Size = new Size(316, 23);
+            lblDeskripsi.Size = new Size(297, 28);
             lblDeskripsi.TabIndex = 1;
             lblDeskripsi.Text = "Analisis kelayakan burung betina";
-
             // 
             // cmbBurung
             // 
             cmbBurung.BackColor = Color.White;
-            cmbBurung.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            cmbBurung.Font = new Font("Segoe UI", 9.5F);
             cmbBurung.ForeColor = Color.FromArgb(48, 56, 50);
             cmbBurung.FormattingEnabled = true;
             cmbBurung.Location = new Point(24, 110);
             cmbBurung.Name = "cmbBurung";
-            cmbBurung.Size = new Size(300, 34);
+            cmbBurung.Size = new Size(300, 33);
             cmbBurung.TabIndex = 2;
-
             // 
             // btnAnalisis
             // 
@@ -88,7 +84,6 @@ namespace SiMewah.Views.Rekomendasi
             btnAnalisis.Text = "Analisis";
             btnAnalisis.UseVisualStyleBackColor = false;
             btnAnalisis.Click += btnAnalisis_Click;
-
             // 
             // lblhasil
             // 
@@ -97,21 +92,19 @@ namespace SiMewah.Views.Rekomendasi
             lblhasil.ForeColor = Color.FromArgb(53, 92, 69);
             lblhasil.Location = new Point(24, 180);
             lblhasil.Name = "lblhasil";
-            lblhasil.Size = new Size(68, 28);
+            lblhasil.Size = new Size(70, 32);
             lblhasil.TabIndex = 4;
             lblhasil.Text = "Hasil";
-
             // 
             // lblketerangan
             // 
-            lblketerangan.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblketerangan.Font = new Font("Segoe UI", 10F);
             lblketerangan.ForeColor = Color.FromArgb(48, 56, 50);
             lblketerangan.Location = new Point(24, 224);
             lblketerangan.Name = "lblketerangan";
             lblketerangan.Size = new Size(1050, 84);
             lblketerangan.TabIndex = 5;
             lblketerangan.Text = "Keterangan";
-
             // 
             // dgvRiwayat
             // 
@@ -133,7 +126,7 @@ namespace SiMewah.Views.Rekomendasi
             dgvRiwayat.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F);
             dataGridViewCellStyle2.ForeColor = Color.FromArgb(48, 56, 50);
             dataGridViewCellStyle2.Padding = new Padding(5);
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(143, 175, 145);
@@ -147,18 +140,18 @@ namespace SiMewah.Views.Rekomendasi
             dgvRiwayat.Name = "dgvRiwayat";
             dgvRiwayat.ReadOnly = true;
             dgvRiwayat.RowHeadersVisible = false;
+            dgvRiwayat.RowHeadersWidth = 62;
             dgvRiwayat.RowTemplate.Height = 36;
             dgvRiwayat.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRiwayat.Size = new Size(1052, 346);
+            dgvRiwayat.Size = new Size(1030, 290);
             dgvRiwayat.TabIndex = 6;
-
             // 
             // UcRekomendasi
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(11F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1100, 700);
+            ClientSize = new Size(1078, 644);
             Controls.Add(dgvRiwayat);
             Controls.Add(lblketerangan);
             Controls.Add(lblhasil);
@@ -166,9 +159,8 @@ namespace SiMewah.Views.Rekomendasi
             Controls.Add(cmbBurung);
             Controls.Add(lblDeskripsi);
             Controls.Add(lblJudul);
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            Font = new Font("Segoe UI", 9.5F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
             Name = "UcRekomendasi";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Rekomendasi";

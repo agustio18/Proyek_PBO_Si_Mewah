@@ -213,7 +213,6 @@ namespace SiMewah.Views.Burung
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 5, 4, 5);
-            MaximizeBox = false;
             Name = "UcBurung";
             StartPosition = FormStartPosition.CenterParent;
             ((System.ComponentModel.ISupportInitialize)dgvBurung).EndInit();

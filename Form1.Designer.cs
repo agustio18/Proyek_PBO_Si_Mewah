@@ -151,8 +151,6 @@
             Controls.Add(lblDeskripsi);
             Controls.Add(lblJudul);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            MinimizeBox = false;
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";

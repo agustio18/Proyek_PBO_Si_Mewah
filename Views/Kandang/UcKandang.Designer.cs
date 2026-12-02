@@ -193,7 +193,6 @@ namespace SiMewah.Views.Kandang
             Controls.Add(dgvKandang);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 5, 4, 5);
-            MaximizeBox = false;
             Name = "UcKandang";
             StartPosition = FormStartPosition.CenterParent;
             ((System.ComponentModel.ISupportInitialize)dgvKandang).EndInit();

@@ -34,7 +34,6 @@ namespace SiMewah.Views.Produksi.Perkawinan
             btn_simpan = new Button();
             btn_batal = new Button();
             SuspendLayout();
-
             // 
             // lbl_judul
             // 
@@ -43,10 +42,9 @@ namespace SiMewah.Views.Produksi.Perkawinan
             lbl_judul.ForeColor = Color.FromArgb(53, 92, 69);
             lbl_judul.Location = new Point(24, 24);
             lbl_judul.Name = "lbl_judul";
-            lbl_judul.Size = new Size(258, 41);
+            lbl_judul.Size = new Size(313, 48);
             lbl_judul.TabIndex = 0;
             lbl_judul.Text = "Form Perkawinan";
-
             // 
             // lbl_tanggal
             // 
@@ -55,20 +53,18 @@ namespace SiMewah.Views.Produksi.Perkawinan
             lbl_tanggal.ForeColor = Color.FromArgb(48, 56, 50);
             lbl_tanggal.Location = new Point(24, 100);
             lbl_tanggal.Name = "lbl_tanggal";
-            lbl_tanggal.Size = new Size(166, 21);
+            lbl_tanggal.Size = new Size(191, 25);
             lbl_tanggal.TabIndex = 1;
             lbl_tanggal.Text = "Tanggal Perkawinan";
-
             // 
             // dtp_tanggal
             // 
-            dtp_tanggal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            dtp_tanggal.Font = new Font("Segoe UI", 9.5F);
             dtp_tanggal.Format = DateTimePickerFormat.Short;
             dtp_tanggal.Location = new Point(24, 128);
             dtp_tanggal.Name = "dtp_tanggal";
-            dtp_tanggal.Size = new Size(480, 34);
+            dtp_tanggal.Size = new Size(480, 33);
             dtp_tanggal.TabIndex = 2;
-
             // 
             // lbl_jantan
             // 
@@ -77,23 +73,9 @@ namespace SiMewah.Views.Produksi.Perkawinan
             lbl_jantan.ForeColor = Color.FromArgb(48, 56, 50);
             lbl_jantan.Location = new Point(24, 190);
             lbl_jantan.Name = "lbl_jantan";
-            lbl_jantan.Size = new Size(126, 21);
+            lbl_jantan.Size = new Size(144, 25);
             lbl_jantan.TabIndex = 3;
             lbl_jantan.Text = "Burung Jantan";
-
-            // 
-            // cmb_jantan
-            // 
-            cmb_jantan.BackColor = Color.White;
-            cmb_jantan.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmb_jantan.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-            cmb_jantan.ForeColor = Color.FromArgb(48, 56, 50);
-            cmb_jantan.FormattingEnabled = true;
-            cmb_jantan.Location = new Point(24, 218);
-            cmb_jantan.Name = "cmb_jantan";
-            cmb_jantan.Size = new Size(480, 34);
-            cmb_jantan.TabIndex = 4;
-
             // 
             // lbl_betina
             // 
@@ -102,23 +84,33 @@ namespace SiMewah.Views.Produksi.Perkawinan
             lbl_betina.ForeColor = Color.FromArgb(48, 56, 50);
             lbl_betina.Location = new Point(24, 280);
             lbl_betina.Name = "lbl_betina";
-            lbl_betina.Size = new Size(122, 21);
+            lbl_betina.Size = new Size(141, 25);
             lbl_betina.TabIndex = 5;
             lbl_betina.Text = "Burung Betina";
-
+            // 
+            // cmb_jantan
+            // 
+            cmb_jantan.BackColor = Color.White;
+            cmb_jantan.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmb_jantan.Font = new Font("Segoe UI", 9.5F);
+            cmb_jantan.ForeColor = Color.FromArgb(48, 56, 50);
+            cmb_jantan.FormattingEnabled = true;
+            cmb_jantan.Location = new Point(24, 218);
+            cmb_jantan.Name = "cmb_jantan";
+            cmb_jantan.Size = new Size(480, 33);
+            cmb_jantan.TabIndex = 4;
             // 
             // cmb_betina
             // 
             cmb_betina.BackColor = Color.White;
             cmb_betina.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmb_betina.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            cmb_betina.Font = new Font("Segoe UI", 9.5F);
             cmb_betina.ForeColor = Color.FromArgb(48, 56, 50);
             cmb_betina.FormattingEnabled = true;
             cmb_betina.Location = new Point(24, 308);
             cmb_betina.Name = "cmb_betina";
-            cmb_betina.Size = new Size(480, 34);
+            cmb_betina.Size = new Size(480, 33);
             cmb_betina.TabIndex = 6;
-
             // 
             // btn_simpan
             // 
@@ -134,7 +126,6 @@ namespace SiMewah.Views.Produksi.Perkawinan
             btn_simpan.TabIndex = 7;
             btn_simpan.Text = "Simpan";
             btn_simpan.UseVisualStyleBackColor = false;
-
             // 
             // btn_batal
             // 
@@ -150,14 +141,13 @@ namespace SiMewah.Views.Produksi.Perkawinan
             btn_batal.TabIndex = 8;
             btn_batal.Text = "Batal";
             btn_batal.UseVisualStyleBackColor = false;
-
             // 
             // FormPerkawinan
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(11F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 245, 237);
-            ClientSize = new Size(1100, 700);
+            ClientSize = new Size(1078, 644);
             Controls.Add(btn_batal);
             Controls.Add(btn_simpan);
             Controls.Add(cmb_betina);
@@ -167,9 +157,8 @@ namespace SiMewah.Views.Produksi.Perkawinan
             Controls.Add(dtp_tanggal);
             Controls.Add(lbl_tanggal);
             Controls.Add(lbl_judul);
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            Font = new Font("Segoe UI", 9.5F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
             Name = "FormPerkawinan";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form Perkawinan";

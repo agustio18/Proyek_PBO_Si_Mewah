@@ -145,7 +145,6 @@ namespace SiMewah.Views.Kandang
             Controls.Add(btnBatal);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 5, 4, 5);
-            MaximizeBox = false;
             Name = "FormKandang";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Form Kandang";
