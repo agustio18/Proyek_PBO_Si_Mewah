@@ -51,9 +51,7 @@ namespace SiMewah
 
         private void btnProduksi_Click(object? sender, EventArgs e)
         {
-            FormProduksi produksi = new FormProduksi();
-            produksi.KembaliDiminta += (_, _) => TampilkanDashboard();
-            TampilkanFitur(produksi, btnProduksi);
+            TampilkanFitur(new FormProduksi(), btnProduksi);
         }
 
         private void btnPerawatan_Click(object? sender, EventArgs e)
