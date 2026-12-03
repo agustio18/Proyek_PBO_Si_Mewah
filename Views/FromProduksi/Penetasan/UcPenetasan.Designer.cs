@@ -42,44 +42,41 @@ namespace SiMewah.Views.Produksi.Penetasan
             dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPenetasan).BeginInit();
             SuspendLayout();
-
             // 
             // lblJudul
             // 
             lblJudul.AutoSize = true;
             lblJudul.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
-            lblJudul.Location = new Point(24, 20);
+            lblJudul.Location = new Point(14, 18);
             lblJudul.Name = "lblJudul";
-            lblJudul.Size = new Size(200, 41);
+            lblJudul.Size = new Size(280, 48);
             lblJudul.TabIndex = 0;
             lblJudul.Text = "Data Penetasan";
-
             // 
             // lblPencarian
             // 
             lblPencarian.AutoSize = true;
+            lblPencarian.BackColor = Color.Transparent;
             lblPencarian.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblPencarian.ForeColor = Color.FromArgb(48, 56, 50);
-            lblPencarian.Location = new Point(24, 70);
+            lblPencarian.Location = new Point(24, 66);
             lblPencarian.Name = "lblPencarian";
-            lblPencarian.Size = new Size(80, 21);
+            lblPencarian.Size = new Size(96, 25);
             lblPencarian.TabIndex = 1;
             lblPencarian.Text = "Cari data:";
-
             // 
             // txtPencarian
             // 
             txtPencarian.BackColor = Color.White;
             txtPencarian.BorderStyle = BorderStyle.FixedSingle;
-            txtPencarian.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            txtPencarian.Font = new Font("Segoe UI", 9.5F);
             txtPencarian.ForeColor = Color.FromArgb(48, 56, 50);
             txtPencarian.Location = new Point(24, 94);
             txtPencarian.Name = "txtPencarian";
             txtPencarian.PlaceholderText = "Cari tanggal atau kelompok telur";
-            txtPencarian.Size = new Size(260, 34);
+            txtPencarian.Size = new Size(260, 33);
             txtPencarian.TabIndex = 2;
-
             // 
             // btnCari
             // 
@@ -95,7 +92,6 @@ namespace SiMewah.Views.Produksi.Penetasan
             btnCari.TabIndex = 3;
             btnCari.Text = "Cari";
             btnCari.UseVisualStyleBackColor = false;
-
             // 
             // btnTambah
             // 
@@ -112,7 +108,6 @@ namespace SiMewah.Views.Produksi.Penetasan
             btnTambah.TabIndex = 4;
             btnTambah.Text = "Tambah Data";
             btnTambah.UseVisualStyleBackColor = false;
-
             // 
             // btnUbah
             // 
@@ -129,7 +124,6 @@ namespace SiMewah.Views.Produksi.Penetasan
             btnUbah.TabIndex = 5;
             btnUbah.Text = "Ubah";
             btnUbah.UseVisualStyleBackColor = false;
-
             // 
             // dgvPenetasan
             // 
@@ -152,7 +146,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             dgvPenetasan.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6 });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F);
             dataGridViewCellStyle2.ForeColor = Color.FromArgb(48, 56, 50);
             dataGridViewCellStyle2.Padding = new Padding(5);
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(143, 175, 145);
@@ -166,57 +160,50 @@ namespace SiMewah.Views.Produksi.Penetasan
             dgvPenetasan.Name = "dgvPenetasan";
             dgvPenetasan.ReadOnly = true;
             dgvPenetasan.RowHeadersVisible = false;
+            dgvPenetasan.RowHeadersWidth = 62;
             dgvPenetasan.RowTemplate.Height = 36;
             dgvPenetasan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPenetasan.Size = new Size(792, 372);
             dgvPenetasan.TabIndex = 6;
-
             // 
             // dataGridViewTextBoxColumn1
             // 
             dataGridViewTextBoxColumn1.MinimumWidth = 8;
             dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             dataGridViewTextBoxColumn1.ReadOnly = true;
-
             // 
             // dataGridViewTextBoxColumn2
             // 
             dataGridViewTextBoxColumn2.MinimumWidth = 8;
             dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             dataGridViewTextBoxColumn2.ReadOnly = true;
-
             // 
             // dataGridViewTextBoxColumn3
             // 
             dataGridViewTextBoxColumn3.MinimumWidth = 8;
             dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
             dataGridViewTextBoxColumn3.ReadOnly = true;
-
             // 
             // dataGridViewTextBoxColumn4
             // 
             dataGridViewTextBoxColumn4.MinimumWidth = 8;
             dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
             dataGridViewTextBoxColumn4.ReadOnly = true;
-
             // 
             // dataGridViewTextBoxColumn5
             // 
             dataGridViewTextBoxColumn5.MinimumWidth = 8;
             dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             dataGridViewTextBoxColumn5.ReadOnly = true;
-
             // 
             // dataGridViewTextBoxColumn6
             // 
             dataGridViewTextBoxColumn6.MinimumWidth = 8;
             dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
             dataGridViewTextBoxColumn6.ReadOnly = true;
-
             // 
             // UcPenetasan
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(247, 245, 237);
             Controls.Add(lblJudul);
@@ -226,7 +213,7 @@ namespace SiMewah.Views.Produksi.Penetasan
             Controls.Add(btnTambah);
             Controls.Add(btnUbah);
             Controls.Add(dgvPenetasan);
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            Font = new Font("Segoe UI", 9.5F);
             Name = "UcPenetasan";
             Size = new Size(840, 590);
             ((System.ComponentModel.ISupportInitialize)dgvPenetasan).EndInit();
