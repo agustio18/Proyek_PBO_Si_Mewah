@@ -7,9 +7,9 @@ namespace SiMewah.Data
         private static readonly string connectionString =
             "Host=localhost;" +
             "Port=5432;" +
-            "Database=SiMewah;" +
+            "Database=project;" +
             "Username=postgres;" +
-            "Password=12345";
+            "Password=maysa5840";
 
         public static NpgsqlConnection GetConnection()
         {

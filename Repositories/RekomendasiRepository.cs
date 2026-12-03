@@ -34,7 +34,6 @@ namespace SiMewah.Repositories
             using var connection = DatabaseConnection.GetConnection();
             connection.Open();
 
-            // 1. Tarik data Breeding (Perkawinan -> Telur -> Penetasan)
             string sqlBreeding = @"
                 SELECT 
                     COUNT(p.id_penetasan) AS total_siklus,
@@ -57,7 +56,6 @@ namespace SiMewah.Repositories
                 }
             }
 
-            // 2. Tarik data Perawatan 30 hari terakhir
             string sqlPerawatan = @"
                 SELECT 
                     COUNT(*) FILTER (WHERE jenis_perawatan = 'Pemberian Vitamin') AS jml_vitamin,

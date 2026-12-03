@@ -70,7 +70,7 @@ namespace SiMewah.Controllers
                 {
                     if (!vitaminStandar)
                     {
-                        rek.HasilRekomendasi = "Tetapkan sebagai Indukan (Pantau Anakan)";
+                        rek.HasilRekomendasi = "Tetapkan sebagai Indukan (Disarankan untuk memantau anakan)";
                         rek.Keterangan = $"Hasil produksi penetasan sudah sangat baik ({persen:F1}%), tetapi pemberian vitamin kurang ({eval.JumlahVitaminBulanIni}x/30 hari). Tetapkan sebagai indukan namun perlu dipantau terus kualitas dan kesehatan anakannya serta cukupi vitaminnya.";
                     }
                     else
