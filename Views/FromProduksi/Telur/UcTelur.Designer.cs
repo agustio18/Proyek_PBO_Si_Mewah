@@ -27,177 +27,189 @@ namespace SiMewah.Views.Produksi.Telur
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            this.lblJudul = new System.Windows.Forms.Label();
-            this.lblPencarian = new System.Windows.Forms.Label();
-            this.txtPencarian = new System.Windows.Forms.TextBox();
-            this.btnCari = new System.Windows.Forms.Button();
-            this.btnTambah = new System.Windows.Forms.Button();
-            this.btnUbah = new System.Windows.Forms.Button();
-            this.dgvTelur = new System.Windows.Forms.DataGridView();
-
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTelur)).BeginInit();
-            this.SuspendLayout();
-
+            lblJudul = new Label();
+            lblPencarian = new Label();
+            txtPencarian = new TextBox();
+            btnCari = new Button();
+            btnTambah = new Button();
+            btnUbah = new Button();
+            dgvTelur = new DataGridView();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
+            ((System.ComponentModel.ISupportInitialize)dgvTelur).BeginInit();
+            SuspendLayout();
+            // 
             // lblJudul
-            this.lblJudul.AutoSize = true;
-            this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblJudul.ForeColor = System.Drawing.Color.FromArgb(53, 92, 69);
-            this.lblJudul.Location = new System.Drawing.Point(24, 20);
-            this.lblJudul.Name = "lblJudul";
-            this.lblJudul.Size = new System.Drawing.Size(130, 41);
-            this.lblJudul.TabIndex = 0;
-            this.lblJudul.Text = "Data Telur";
-
+            // 
+            lblJudul.AutoSize = true;
+            lblJudul.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblJudul.ForeColor = Color.FromArgb(53, 92, 69);
+            lblJudul.Location = new Point(15, 22);
+            lblJudul.Name = "lblJudul";
+            lblJudul.Size = new Size(192, 48);
+            lblJudul.TabIndex = 0;
+            lblJudul.Text = "Data Telur";
+            // 
             // lblPencarian
-            this.lblPencarian.AutoSize = true;
-            this.lblPencarian.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblPencarian.ForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
-            this.lblPencarian.Location = new System.Drawing.Point(24, 70);
-            this.lblPencarian.Name = "lblPencarian";
-            this.lblPencarian.Size = new System.Drawing.Size(80, 21);
-            this.lblPencarian.TabIndex = 1;
-            this.lblPencarian.Text = "Cari data:";
-
+            // 
+            lblPencarian.AutoSize = true;
+            lblPencarian.BackColor = Color.Transparent;
+            lblPencarian.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPencarian.ForeColor = Color.FromArgb(48, 56, 50);
+            lblPencarian.Location = new Point(24, 66);
+            lblPencarian.Name = "lblPencarian";
+            lblPencarian.Size = new Size(96, 25);
+            lblPencarian.TabIndex = 1;
+            lblPencarian.Text = "Cari data:";
+            // 
             // txtPencarian
-            this.txtPencarian.BackColor = System.Drawing.Color.White;
-            this.txtPencarian.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPencarian.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.txtPencarian.ForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
-            this.txtPencarian.Location = new System.Drawing.Point(24, 94);
-            this.txtPencarian.Name = "txtPencarian";
-            this.txtPencarian.PlaceholderText = "Cari tanggal, jumlah, atau perkawinan";
-            this.txtPencarian.Size = new System.Drawing.Size(260, 34);
-            this.txtPencarian.TabIndex = 2;
-
+            // 
+            txtPencarian.BackColor = Color.White;
+            txtPencarian.BorderStyle = BorderStyle.FixedSingle;
+            txtPencarian.Font = new Font("Segoe UI", 9.5F);
+            txtPencarian.ForeColor = Color.FromArgb(48, 56, 50);
+            txtPencarian.Location = new Point(24, 94);
+            txtPencarian.Name = "txtPencarian";
+            txtPencarian.PlaceholderText = "Cari tanggal, jumlah, atau perkawinan";
+            txtPencarian.Size = new Size(260, 33);
+            txtPencarian.TabIndex = 2;
+            // 
             // btnCari
-            this.btnCari.BackColor = System.Drawing.Color.FromArgb(53, 92, 69);
-            this.btnCari.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCari.FlatAppearance.BorderSize = 0;
-            this.btnCari.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCari.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnCari.ForeColor = System.Drawing.Color.White;
-            this.btnCari.Location = new System.Drawing.Point(292, 92);
-            this.btnCari.Name = "btnCari";
-            this.btnCari.Size = new System.Drawing.Size(100, 38);
-            this.btnCari.TabIndex = 3;
-            this.btnCari.Text = "Cari";
-            this.btnCari.UseVisualStyleBackColor = false;
-
+            // 
+            btnCari.BackColor = Color.FromArgb(53, 92, 69);
+            btnCari.Cursor = Cursors.Hand;
+            btnCari.FlatAppearance.BorderSize = 0;
+            btnCari.FlatStyle = FlatStyle.Flat;
+            btnCari.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnCari.ForeColor = Color.White;
+            btnCari.Location = new Point(292, 92);
+            btnCari.Name = "btnCari";
+            btnCari.Size = new Size(100, 38);
+            btnCari.TabIndex = 3;
+            btnCari.Text = "Cari";
+            btnCari.UseVisualStyleBackColor = false;
+            // 
             // btnTambah
-            this.btnTambah.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnTambah.BackColor = System.Drawing.Color.FromArgb(53, 92, 69);
-            this.btnTambah.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTambah.FlatAppearance.BorderSize = 0;
-            this.btnTambah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTambah.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnTambah.ForeColor = System.Drawing.Color.White;
-            this.btnTambah.Location = new System.Drawing.Point(506, 140);
-            this.btnTambah.Name = "btnTambah";
-            this.btnTambah.Size = new System.Drawing.Size(180, 38);
-            this.btnTambah.TabIndex = 4;
-            this.btnTambah.Text = "Tambah Data";
-            this.btnTambah.UseVisualStyleBackColor = false;
-
+            // 
+            btnTambah.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnTambah.BackColor = Color.FromArgb(53, 92, 69);
+            btnTambah.Cursor = Cursors.Hand;
+            btnTambah.FlatAppearance.BorderSize = 0;
+            btnTambah.FlatStyle = FlatStyle.Flat;
+            btnTambah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnTambah.ForeColor = Color.White;
+            btnTambah.Location = new Point(506, 140);
+            btnTambah.Name = "btnTambah";
+            btnTambah.Size = new Size(180, 38);
+            btnTambah.TabIndex = 4;
+            btnTambah.Text = "Tambah Data";
+            btnTambah.UseVisualStyleBackColor = false;
+            // 
             // btnUbah
-            this.btnUbah.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnUbah.BackColor = System.Drawing.Color.FromArgb(143, 175, 145);
-            this.btnUbah.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnUbah.FlatAppearance.BorderSize = 0;
-            this.btnUbah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUbah.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnUbah.ForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
-            this.btnUbah.Location = new System.Drawing.Point(696, 140);
-            this.btnUbah.Name = "btnUbah";
-            this.btnUbah.Size = new System.Drawing.Size(120, 38);
-            this.btnUbah.TabIndex = 5;
-            this.btnUbah.Text = "Ubah";
-            this.btnUbah.UseVisualStyleBackColor = false;
-
+            // 
+            btnUbah.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnUbah.BackColor = Color.FromArgb(143, 175, 145);
+            btnUbah.Cursor = Cursors.Hand;
+            btnUbah.FlatAppearance.BorderSize = 0;
+            btnUbah.FlatStyle = FlatStyle.Flat;
+            btnUbah.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnUbah.ForeColor = Color.FromArgb(48, 56, 50);
+            btnUbah.Location = new Point(696, 140);
+            btnUbah.Name = "btnUbah";
+            btnUbah.Size = new Size(120, 38);
+            btnUbah.TabIndex = 5;
+            btnUbah.Text = "Ubah";
+            btnUbah.UseVisualStyleBackColor = false;
+            // 
             // dgvTelur
-            this.dgvTelur.AllowUserToAddRows = false;
-            this.dgvTelur.AllowUserToDeleteRows = false;
-            this.dgvTelur.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom
-                | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            this.dgvTelur.AutoSizeColumnsMode =
-                System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvTelur.BackgroundColor = System.Drawing.Color.White;
-            this.dgvTelur.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(53, 92, 69);
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(53, 92, 69);
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvTelur.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.dgvTelur.ColumnHeadersHeight = 40;
-            this.dgvTelur.ColumnHeadersHeightSizeMode =
-                System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.dgvTelur.Columns.AddRange(
-                new System.Windows.Forms.DataGridViewColumn[]
-                {
-                    new System.Windows.Forms.DataGridViewTextBoxColumn()
-                    {
-                        Name = "colTanggal",
-                        HeaderText = "Tanggal Telur"
-                    },
-                    new System.Windows.Forms.DataGridViewTextBoxColumn()
-                    {
-                        Name = "colJumlah",
-                        HeaderText = "Jumlah Telur"
-                    },
-                    new System.Windows.Forms.DataGridViewTextBoxColumn()
-                    {
-                        Name = "colPerkawinan",
-                        HeaderText = "Pasangan Perkawinan"
-                    },
-                    new System.Windows.Forms.DataGridViewTextBoxColumn()
-                    {
-                        Name = "colId",
-                        HeaderText = "ID Telur",
-                        Visible = false
-                    }
-                });
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
-            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(5);
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(143, 175, 145);
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(48, 56, 50);
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvTelur.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvTelur.EnableHeadersVisualStyles = false;
-            this.dgvTelur.GridColor = System.Drawing.Color.FromArgb(227, 231, 225);
-            this.dgvTelur.Location = new System.Drawing.Point(24, 194);
-            this.dgvTelur.Name = "dgvTelur";
-            this.dgvTelur.ReadOnly = true;
-            this.dgvTelur.RowHeadersVisible = false;
-            this.dgvTelur.RowTemplate.Height = 36;
-            this.dgvTelur.SelectionMode =
-                System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvTelur.MultiSelect = false;
-            this.dgvTelur.Size = new System.Drawing.Size(792, 372);
-            this.dgvTelur.TabIndex = 6;
-
+            // 
+            dgvTelur.AllowUserToAddRows = false;
+            dgvTelur.AllowUserToDeleteRows = false;
+            dgvTelur.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvTelur.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTelur.BackgroundColor = Color.White;
+            dgvTelur.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(53, 92, 69);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(53, 92, 69);
+            dataGridViewCellStyle1.SelectionForeColor = Color.White;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvTelur.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvTelur.ColumnHeadersHeight = 40;
+            dgvTelur.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTelur.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4 });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(48, 56, 50);
+            dataGridViewCellStyle2.Padding = new Padding(5);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(143, 175, 145);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(48, 56, 50);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgvTelur.DefaultCellStyle = dataGridViewCellStyle2;
+            dgvTelur.EnableHeadersVisualStyles = false;
+            dgvTelur.GridColor = Color.FromArgb(227, 231, 225);
+            dgvTelur.Location = new Point(24, 194);
+            dgvTelur.MultiSelect = false;
+            dgvTelur.Name = "dgvTelur";
+            dgvTelur.ReadOnly = true;
+            dgvTelur.RowHeadersVisible = false;
+            dgvTelur.RowHeadersWidth = 62;
+            dgvTelur.RowTemplate.Height = 36;
+            dgvTelur.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTelur.Size = new Size(792, 372);
+            dgvTelur.TabIndex = 6;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.MinimumWidth = 8;
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.MinimumWidth = 8;
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.MinimumWidth = 8;
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.MinimumWidth = 8;
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.ReadOnly = true;
+            // 
             // UcTelur
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(247, 245, 237);
-            this.Controls.Add(this.lblJudul);
-            this.Controls.Add(this.lblPencarian);
-            this.Controls.Add(this.txtPencarian);
-            this.Controls.Add(this.btnCari);
-            this.Controls.Add(this.btnTambah);
-            this.Controls.Add(this.btnUbah);
-            this.Controls.Add(this.dgvTelur);
-            this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.Name = "UcTelur";
-            this.Size = new System.Drawing.Size(840, 590);
-
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTelur)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            // 
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(247, 245, 237);
+            Controls.Add(lblJudul);
+            Controls.Add(lblPencarian);
+            Controls.Add(txtPencarian);
+            Controls.Add(btnCari);
+            Controls.Add(btnTambah);
+            Controls.Add(btnUbah);
+            Controls.Add(dgvTelur);
+            Font = new Font("Segoe UI", 9.5F);
+            Name = "UcTelur";
+            Size = new Size(840, 590);
+            ((System.ComponentModel.ISupportInitialize)dgvTelur).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
+
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
     }
 }
